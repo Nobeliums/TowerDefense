@@ -15,3 +15,5 @@ MonoBehaviour:
   <_walletConfigDatas>k__BackingField:
   - <CurrencyType>k__BackingField: 0
     <StartAmount>k__BackingField: 10
+  - <CurrencyType>k__BackingField: 1
+    <StartAmount>k__BackingField: 5

@@ -16,6 +16,9 @@ namespace _Project.Develop.Runtime.Gameplay.Configs.Levels
 		[field: SerializeField, Min(0)]
 		public int WinReward { get; private set; }
 
+		[field: SerializeField, Min(0)]
+		public int PerfectWinDiamondReward { get; private set; }
+
 		public IReadOnlyList<StageConfig> Stages => _stages;
 	}
 }

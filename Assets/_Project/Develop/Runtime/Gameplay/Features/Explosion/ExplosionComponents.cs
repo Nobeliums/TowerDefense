@@ -22,4 +22,19 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Explosion
 	{
 		public ReactiveVariable<bool> Value;
 	}
+
+	public class BaseExplosionDamage : IEntityComponent
+	{
+		public ReactiveVariable<float> Value;
+	}
+
+	public class ExplosionDamageBonusPercent : IEntityComponent
+	{
+		public ReactiveVariable<float> Value;
+	}
+
+	public class ModifiedExplosionDamage : IEntityComponent
+	{
+		public ReactiveVariable<float> Value;
+	}
 }

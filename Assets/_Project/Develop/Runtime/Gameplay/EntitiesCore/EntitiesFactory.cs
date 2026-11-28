@@ -140,8 +140,37 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 
 			AddHeal(entity);
 			AddNewWaveHealAbility(entity);
+			AddClickExplosion(entity);
 
 			return entity;
+		}
+
+		private void AddClickExplosion(Entity entity)
+		{
+			ExplosionConfig explosionConfig = _configService.GetConfig<PlayerConfig>().ExplosionConfig;
+
+			entity
+				.AddExplosionRadius(new ReactiveVariable<float>(explosionConfig.ExplosionRadius))
+				.AddBaseExplosionDamage(new ReactiveVariable<float>(explosionConfig.Damage))
+				.AddExplosionDamageBonusPercent(new ReactiveVariable<float>(GetClickExplosionDamageBonusPercent()))
+				.AddModifiedExplosionDamage()
+				.AddExplosionDamageBonusSystem();
+		}
+
+		private float GetClickExplosionDamageBonusPercent()
+		{
+			AbilityService abilityService = _container.Resolve<AbilityService>();
+
+			if (abilityService.TryGetAbility(AbilityType.ClickExplosionDamageBonus, out AbilityConfig abilityConfig) == false)
+				return 0f;
+
+			if (abilityConfig is not ClickExplosionDamageBonusAbilityConfig bonusConfig)
+			{
+				Debug.LogError($"{AbilityType.ClickExplosionDamageBonus} config has wrong type: {abilityConfig.GetType().Name}");
+				return 0f;
+			}
+
+			return bonusConfig.BonusPercent;
 		}
 
 		private void AddHeal(Entity entity)

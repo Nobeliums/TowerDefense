@@ -57,7 +57,7 @@ namespace _Project.Develop.Runtime.Gameplay.States
 			IInputHandler playerExplosionInputHandler = new PlayerExplosionInputHandler(
 				_container.Resolve<ExplosionService>(),
 				_container.Resolve<IInputService>(),
-				playerConfig.ExplosionConfig);
+				_container.Resolve<TowerHolderService>());
 
 			IInputHandler minePlacementInputHandler = new MinePlacementInputHandler(
 				_container.Resolve<MinesFactory>(),

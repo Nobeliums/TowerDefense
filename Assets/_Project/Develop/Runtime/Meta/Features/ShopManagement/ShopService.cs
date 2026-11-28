@@ -1,37 +1,44 @@
 ﻿using System;
+using _Project.Develop.Runtime.Meta.Configs.Abilities;
+using _Project.Develop.Runtime.Meta.Features.Abilities;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
-using _Project.Develop.Runtime.Meta.Configs;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Meta.Features.ShopManagement
 {
 	public class ShopService
 	{
-		private WalletService _walletService;
-		private ShopConfig _config;
-		
-		public ShopService(WalletService walletService,  ShopConfig config)
+		private readonly WalletService _walletService;
+		private readonly AbilityService _abilityService;
+		private readonly AbilitiesContainerConfig _abilitiesConfig;
+
+		public ShopService(
+			WalletService walletService,
+			AbilityService abilityService,
+			AbilitiesContainerConfig abilitiesConfig)
 		{
 			_walletService = walletService;
-			_config = config;
+			_abilityService = abilityService;
+			_abilitiesConfig = abilitiesConfig;
 		}
 
-		public bool TryBuyShopItem(ShopItemType shopItemType, Action callback)
+		public bool IsPurchased(AbilityType type) => _abilityService.IsUnlocked(type);
+
+		public ShopItemPrice GetPriceFor(AbilityType type) => _abilitiesConfig.GetBy(type).Price;
+
+		public bool TryBuy(AbilityType type)
 		{
-			ShopItemPrice itemPrice = _config.GetItemPrice(shopItemType);
+			if (IsPurchased(type))
+				throw new InvalidOperationException($"Ability {type} is already purchased");
 
-			if (_walletService.IsEnough(itemPrice.Price, itemPrice.Currency))
-			{
-				_walletService.Debit(itemPrice.Price, itemPrice.Currency);
+			ShopItemPrice price = GetPriceFor(type);
 
-				callback?.Invoke();
-				return true;
-			}
+			if (_walletService.IsEnough(price.Amount, price.Currency) == false)
+				return false;
 
-			return false;
+			_walletService.Debit(price.Amount, price.Currency);
+			_abilityService.Unlock(type);
+
+			return true;
 		}
-		
-		public ShopItemPrice GetPriceFor(ShopItemType shopItemType)
-			=> _config.GetItemPrice(shopItemType);
 	}
 }

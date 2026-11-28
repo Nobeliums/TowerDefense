@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using _Project.Develop.Runtime.Meta.Features.GameStatistics;
-using _Project.Develop.Runtime.Meta.Features.ShopManagement;
+using _Project.Develop.Runtime.Meta.Configs.Abilities;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
 using _Project.Develop.Runtime.UI.Core.MainMenu;
-using _Project.Develop.Runtime.UI.View;
+using _Project.Develop.Runtime.UI.Core.MainMenu.AbilitiesShop;
 using _Project.Develop.Runtime.Utilities.CoroutineManagement;
 using _Project.Develop.Runtime.Utilities.DataManagment.DataProvider;
 
@@ -13,39 +12,32 @@ namespace _Project.Develop.Runtime.UI.Core.Popups
 	public class ShopPopupPresenter : PopupBasePresenter
 	{
 		private const string NotEnoughCurrencyMessage = "Not enough currency for {0}, you have {1} {2}, you need {3}";
-		private const string SuccessBuyMessage = "Buy {0}. Now you have {1} {2}";
-		
+		private const string SuccessBuyMessage = "Bought {0}. Now you have {1} {2}";
+
+		private readonly ShopPopupView _popupView;
 		private readonly ViewFactory _viewFactory;
-		private readonly ShopService _shopService;
-		private readonly WalletService _walletService;
-		private readonly GameStatisticsService _gameStatisticsService;
 		private readonly MainMenuPresenterFactory _mainMenuPresenterFactory;
+		private readonly WalletService _walletService;
 		private readonly PlayerDataProvider _playerDataProvider;
+		private readonly AbilitiesContainerConfig _abilitiesConfig;
 
-		private ShopPopupView _popupView;
+		private readonly List<ShopItemPresenter> _presenters = new();
 
-		private Dictionary<ShopItemType, Action> _shopItemTypeToAction;
-		private List<ShopItemButtonPresenter> _presenters = new();
-		
 		public ShopPopupPresenter(
 			ShopPopupView popupView,
 			ICoroutinePerformer coroutinePerformer,
 			ViewFactory viewFactory,
-			ShopService shopService,
-			GameStatisticsService gameStatisticsService,
 			MainMenuPresenterFactory mainMenuPresenterFactory,
-			Dictionary<ShopItemType, Action> shopItemTypeToAction,
 			WalletService walletService,
-			PlayerDataProvider dataProvider) : base(coroutinePerformer)
+			PlayerDataProvider playerDataProvider,
+			AbilitiesContainerConfig abilitiesConfig) : base(coroutinePerformer)
 		{
-			_viewFactory = viewFactory;
-			_shopService = shopService;
-			_gameStatisticsService = gameStatisticsService;
-			_mainMenuPresenterFactory = mainMenuPresenterFactory;
-			_shopItemTypeToAction = shopItemTypeToAction;
-			_walletService = walletService;
 			_popupView = popupView;
-			_playerDataProvider =  dataProvider;
+			_viewFactory = viewFactory;
+			_mainMenuPresenterFactory = mainMenuPresenterFactory;
+			_walletService = walletService;
+			_playerDataProvider = playerDataProvider;
+			_abilitiesConfig = abilitiesConfig;
 		}
 
 		protected override PopupBaseView View => _popupView;
@@ -53,24 +45,20 @@ namespace _Project.Develop.Runtime.UI.Core.Popups
 		public override void Initialize()
 		{
 			base.Initialize();
-			
+
 			_popupView.SetInfoBoxMessage(ShopPopupView.HelloMessage);
 
-			foreach (ShopItemType shopItemType in Enum.GetValues(typeof(ShopItemType)))
+			foreach (AbilityConfig ability in _abilitiesConfig.Abilities)
 			{
-				ButtonView view = _viewFactory.Create<ButtonView>(ViewIds.ShopItemBuyButtonView);
+				ShopItemView view = _viewFactory.Create<ShopItemView>(ViewIds.ShopItemView);
+				_popupView.ShopItemListView.Add(view);
 
-				ShopItemButtonPresenter presenter = _mainMenuPresenterFactory
-					.CreateShopItemButtonPresenter(
-						_shopItemTypeToAction[shopItemType],
-						view,
-						shopItemType);
-				
+				ShopItemPresenter presenter = _mainMenuPresenterFactory.CreateShopItemPresenter(view, ability);
+
 				presenter.Initialize();
+				presenter.Purchased += OnPurchased;
 				presenter.NotEnoughCurrency += OnNotEnoughCurrency;
-				presenter.SuccessBuyItem += OnSucessBuy;
-				
-				_popupView.ButtonListView.Add(view);
+
 				_presenters.Add(presenter);
 			}
 		}
@@ -79,43 +67,42 @@ namespace _Project.Develop.Runtime.UI.Core.Popups
 		{
 			base.Dispose();
 
-			foreach (ShopItemButtonPresenter presenter in _presenters)
+			foreach (ShopItemPresenter presenter in _presenters)
 			{
+				presenter.Purchased -= OnPurchased;
 				presenter.NotEnoughCurrency -= OnNotEnoughCurrency;
-				presenter.SuccessBuyItem -= OnSucessBuy;
-				
+
 				presenter.Dispose();
-				_viewFactory.Release(presenter.ButtonView);
-				_popupView.ButtonListView.Remove(presenter.ButtonView);
+				_popupView.ShopItemListView.Remove(presenter.View);
+				_viewFactory.Release(presenter.View);
 			}
+
+			_presenters.Clear();
 		}
 
-		private void OnSucessBuy(ShopItemType shopItemType)
+		private void OnPurchased(AbilityConfig ability)
 		{
 			_coroutinePerformer.StartPerform(_playerDataProvider.SaveAsync());
 
-			ShopItemPrice price = _shopService.GetPriceFor(shopItemType);
-			int currencyAmount = _walletService.GetCurrency(price.Currency).Value;
-			
-			_popupView.SetInfoBoxMessage(
-				String.Format(SuccessBuyMessage,
-					ShopItemNames.ShopItemTypeToName[shopItemType],
-					currencyAmount,
-					price.Currency.ToString()));
+			WalletCurrencyType currency = ability.Price.Currency;
+
+			_popupView.SetInfoBoxMessage(String.Format(
+				SuccessBuyMessage,
+				ability.Name,
+				_walletService.GetCurrency(currency).Value,
+				currency.ToString()));
 		}
 
-		private void OnNotEnoughCurrency(ShopItemType shopItemType)
+		private void OnNotEnoughCurrency(AbilityConfig ability)
 		{
-			ShopItemPrice itemPrice = _shopService.GetPriceFor(shopItemType);
-			int currencyAmount = _walletService.GetCurrency(itemPrice.Currency).Value;
-			
+			WalletCurrencyType currency = ability.Price.Currency;
+
 			_popupView.SetInfoBoxMessage(String.Format(
 				NotEnoughCurrencyMessage,
-				ShopItemNames.ShopItemTypeToName[shopItemType],
-				currencyAmount,
-				itemPrice.Currency.ToString(),
-				itemPrice.Price.ToString()
-				));
+				ability.Name,
+				_walletService.GetCurrency(currency).Value,
+				currency.ToString(),
+				ability.Price.Amount));
 		}
 	}
 }

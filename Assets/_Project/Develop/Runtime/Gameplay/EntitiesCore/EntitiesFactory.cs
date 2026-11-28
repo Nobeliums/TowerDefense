@@ -2,6 +2,9 @@
 using _Project.Develop.Runtime.Gameplay.Configs.Entities;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
+using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
+using _Project.Develop.Runtime.Meta.Configs.Abilities;
+using _Project.Develop.Runtime.Meta.Features.Abilities;
 using _Project.Develop.Runtime.Gameplay.Features.TeamsFeutere;
 using _Project.Develop.Runtime.Gameplay.Features.Tower;
 using _Project.Develop.Runtime.Infrastructure.DI;
@@ -135,7 +138,42 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddApplyDamageSystem()
 				.AddDeathSystem();
 
+			AddHeal(entity);
+			AddNewWaveHealAbility(entity);
+
 			return entity;
+		}
+
+		private void AddHeal(Entity entity)
+		{
+			ICompositeCondition canHeal = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			entity
+				.AddHealRequest()
+				.AddHealEvent()
+				.AddCanHeal(canHeal)
+				.AddHealSystem();
+		}
+
+		private void AddNewWaveHealAbility(Entity entity)
+		{
+			AbilityService abilityService = _container.Resolve<AbilityService>();
+
+			if (abilityService.TryGetAbility(AbilityType.NewWaveHeal, out AbilityConfig abilityConfig) == false)
+				return;
+
+			if (abilityConfig is not NewWaveHealAbilityConfig healConfig)
+			{
+				Debug.LogError($"{AbilityType.NewWaveHeal} config has wrong type: {abilityConfig.GetType().Name}");
+				return;
+			}
+
+			StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
+
+			entity
+				.AddNewWaveHeal(new ReactiveVariable<float>(healConfig.HealPercent))
+				.AddNewWaveHealSystem(stageProviderService.CurrentStageNumber);
 		}
 
 		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, Entity owner)

@@ -173,6 +173,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal CanHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal>();
+		public _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition CanHeal => CanHealC.Value;
+		public Entity AddCanHeal(_Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal();
+			component.Value = value;
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetCanHeal(out _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal>(out _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.MovementFeuture.CanMove CanMoveC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.MovementFeuture.CanMove>();
 		public _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition CanMove => CanMoveC.Value;
 		public Entity AddCanMove(_Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition value = default)
@@ -509,6 +526,40 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetExplosionTriggerDistance(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionTriggerDistance>(out _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionTriggerDistance rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent HealEventC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> HealEvent => HealEventC.Value;
+		public Entity AddHealEvent(_Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetHealEvent(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent>(out _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest HealRequestC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> HealRequest => HealRequestC.Value;
+		public Entity AddHealRequest(_Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetHealRequest(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest>(out _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -856,6 +907,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetMustSelfRelease(out _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.MustSelfRelease>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.MustSelfRelease rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal NewWaveHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> NewWaveHeal => NewWaveHealC.Value;
+		public Entity AddNewWaveHeal(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetNewWaveHeal(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal>(out _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -1438,9 +1506,21 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return this;
 		}
 
+		public Entity AddHealSystem()
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Heal.HealSystem());
+			return this;
+		}
+
 		public Entity AddInstantShootSystem(_Project.Develop.Runtime.Gameplay.EntitiesCore.EntitiesFactory entitiesFactory)
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Attack.InstantShootSystem(entitiesFactory));
+			return this;
+		}
+
+		public Entity AddNewWaveHealSystem(_Project.Develop.Runtime.Utilities.Reactive.IReadOnlyReactiveVariable<System.Int32> currentStageNumber)
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHealSystem(currentStageNumber));
 			return this;
 		}
 

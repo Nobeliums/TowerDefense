@@ -3,7 +3,9 @@ using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
+using _Project.Develop.Runtime.Gameplay.Features.Abilities;
 using _Project.Develop.Runtime.Gameplay.Features.AI;
+using _Project.Develop.Runtime.Meta.Features.Abilities;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
@@ -54,7 +56,14 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 			container.RegistryAsSingle(CreateGameResultHandler);
 			container.RegistryAsSingle(CreateTowerFactory);
 			container.RegistryAsSingle(CreateMinesFactory);
+			container.RegistryAsSingle(CreateFirstEnemiesOnWaveDamageAbilityService).NonLazy();
 		}
+
+		private static FirstEnemiesOnWaveDamageAbilityService CreateFirstEnemiesOnWaveDamageAbilityService(DIContainer c)
+			=> new FirstEnemiesOnWaveDamageAbilityService(
+				c.Resolve<AbilityService>(),
+				c.Resolve<EntitiesLifeContext>(),
+				c.Resolve<StageProviderService>());
 
 		private static TowerFactory CreateTowerFactory(DIContainer c)
 			=> new TowerFactory(c);
@@ -73,8 +82,10 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 				c.Resolve<ICoroutinePerformer>(),
 				c.Resolve<WalletService>(),
 				c.Resolve<LevelsProgressionService>(),
+				c.Resolve<TowerHolderService>(),
 				levelNumber,
-				levelConfig.WinReward);
+				levelConfig.WinReward,
+				levelConfig.PerfectWinDiamondReward);
 		}
 
 		private static EnemiesFactory CreateEnemiesFactory(DIContainer c)

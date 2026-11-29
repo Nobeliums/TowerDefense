@@ -24,7 +24,8 @@ namespace _Project.Develop.Runtime.UI.Core
 			{ViewIds.WinResultPopupView, "Prefabs/UI/Gameplay/WinResultPopup"},
 			{ViewIds.DefeatResultPopupView, "Prefabs/UI/Gameplay/DefeatResultPopup"},
 			{ViewIds.TowerHealthBar, "Prefabs/UI/Gameplay/Bars/TowerHealthBar"},
-			{ViewIds.EnemyHealthBar, "Prefabs/UI/Gameplay/Bars/EnemyHealthBar"}
+			{ViewIds.EnemyHealthBar, "Prefabs/UI/Gameplay/Bars/EnemyHealthBar"},
+			{ViewIds.BuildingItemView, "Prefabs/UI/Gameplay/BuildingItemView"}
 		};
 
 		public ViewFactory(ResourceLoadService resourceLoadService)

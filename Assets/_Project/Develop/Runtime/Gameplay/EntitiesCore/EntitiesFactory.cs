@@ -1,4 +1,5 @@
 ﻿using _Project.Develop.Runtime.Gameplay.Configs;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Configs.Entities;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
@@ -205,10 +206,8 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddNewWaveHealSystem(stageProviderService.CurrentStageNumber);
 		}
 
-		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, Entity owner)
+		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, float speed, Entity owner)
 		{
-			GhostConfig config = _configService.GetConfig<GhostConfig>();
-
 			Entity entity = CreateEmpty();
 
 			MonoEntity monoEntity =
@@ -216,7 +215,7 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 
 			entity
 				.AddMoveDirection(new ReactiveVariable<Vector3>(direction))
-				.AddMoveSpeed(new ReactiveVariable<float>(config.MovementConfig.MoveSpeed))
+				.AddMoveSpeed(new ReactiveVariable<float>(speed))
 				.AddRotateDirection(new ReactiveVariable<Vector3>(direction))
 				.AddIsMoving()
 				.AddRotateSpeed(new ReactiveVariable<float>(99999))
@@ -338,11 +337,91 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return entity;
 		}
 
-		public Entity CreateMineEntity(Vector3 position, MineConfig config)
+		public Entity CreateTurretEntity(Vector3 position, TurretBuildingConfig config)
 		{
 			Entity entity = CreateEmpty();
 
-			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Mine");
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Turret");
+
+			entity
+				.AddRotateDirection()
+				.AddRotateSpeed(new ReactiveVariable<float>(config.RotationSpeed))
+				.AddCurrentTarget()
+				.AddStartAttackRequest()
+				.AddStartAttackEvent()
+				.AddAttackProcessInitialTime(new ReactiveVariable<float>(config.AttackProcessTime))
+				.AddAttackProcessCurrentTime()
+				.AddInAttackProcess(new ReactiveVariable<bool>(false))
+				.AddAttackDelayTime(new ReactiveVariable<float>(config.AttackDelayTime))
+				.AddAttackDelayEndEvent()
+				.AddEndAttackEvent()
+				.AddAttackCooldownInitialTime(new ReactiveVariable<float>(config.AttackCooldownTime))
+				.AddAttackCooldownCurrentTime()
+				.AddInAttackCooldown(new ReactiveVariable<bool>(false))
+				.AddInstantAttackDamage(new ReactiveVariable<float>(config.Damage))
+				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed));
+
+			ICompositeCondition canRotate = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			ICompositeCondition canStartAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InAttackProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackCooldown.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			entity
+				.AddCanRotate(canRotate)
+				.AddCanStartAttack(canStartAttack);
+
+			entity
+				.AddRigidbodyRotationSystem()
+				.AddStartAttackSystem()
+				.AddAttackProcessTimerSystem()
+				.AddAttackDelayEndTriggerSystem()
+				.AddEndAttackSystem()
+				.AddAttackCooldownTimerSystem()
+				.AddInstantShootSystem(this);
+
+			return entity;
+		}
+
+		public Entity CreatePuddleEntity(Vector3 position, PuddleBuildingConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Puddle");
+
+			entity
+				.AddPeriodicDamage(new ReactiveVariable<float>(config.PeriodicDamage))
+				.AddPeriodicDamageInitialTime(new ReactiveVariable<float>(config.PeriodicDamageInitialTime))
+				.AddPeriodicDamageCurrentTime()
+				.AddContactsDetectingMask(Layers.CharacterMask)
+				.AddContactColliderBuffer(new Buffer<Collider>(BufferSize))
+				.AddContactEntitiesBuffer(new Buffer<Entity>(BufferSize))
+				.AddIsWaveEnded(new ReactiveVariable<bool>(false));
+
+			ICompositeCondition mustRelease = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsWaveEnded.Value));
+
+			entity.AddMustSelfRelease(mustRelease);
+
+			StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
+
+			entity
+				.AddBodyContactsDetectingSystem()
+				.AddBodyContactsEntitiesFilterSystem(_collidersRegistryService)
+				.AddPeriodicDamageSystem()
+				.AddWaveEndedFlagSystem(stageProviderService.CurrentStageResult)
+				.AddSelfReleaseSystem(_entitiesContext);
+
+			return entity;
+		}
+
+		public Entity CreateMineEntity(Vector3 position, MineBuildingConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Mine");
 
 			entity
 				.AddIsDead(new ReactiveVariable<bool>(false))

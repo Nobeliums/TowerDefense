@@ -3,7 +3,6 @@ using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using _Project.Develop.Runtime.Utilities.Reactive;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 {
@@ -30,16 +29,11 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 
 		private void OnStartAttackRequest()
 		{
-			if (_canStartAttack.Evaluate())
-			{
-				_inAttackProcess.Value = true;
-				_startAttackEvent.Invoke();
-				Debug.Log("Start Attack");
-			}
-			else
-			{
-				Debug.Log("Can't attack");
-			}
+			if (_canStartAttack.Evaluate() == false)
+				return;
+
+			_inAttackProcess.Value = true;
+			_startAttackEvent.Invoke();
 		}
 
 		public void OnDispose()

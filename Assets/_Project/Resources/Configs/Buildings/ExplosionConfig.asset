@@ -9,9 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42e3c1229442cef47bce5530ebf67ba8, type: 3}
-  m_Name: MineConfig
+  m_Script: {fileID: 11500000, guid: a3d1f07365d1410dbf26b1ed1cbceab8, type: 3}
+  m_Name: ExplosionConfig
   m_EditorClassIdentifier: 
-  <Price>k__BackingField: 10
-  <TriggerDistance>k__BackingField: 2
-  <ExplosionConfig>k__BackingField: {fileID: 11400000, guid: fa7e0aec45f90ff45be31a1afeb1244c, type: 2}
+  <ExplosionRadius>k__BackingField: 2
+  <Damage>k__BackingField: 25

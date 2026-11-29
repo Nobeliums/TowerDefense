@@ -14,5 +14,6 @@
 		public const string DefeatResultPopupView = nameof(DefeatResultPopupView);
 		public const string TowerHealthBar = nameof(TowerHealthBar);
 		public const string EnemyHealthBar = nameof(EnemyHealthBar);
+		public const string BuildingItemView = nameof(BuildingItemView);
 	}
 }

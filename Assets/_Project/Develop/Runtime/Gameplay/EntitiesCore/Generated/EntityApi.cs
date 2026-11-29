@@ -809,6 +809,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return this;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded IsWaveEndedC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsWaveEnded => IsWaveEndedC.Value;
+		public Entity AddIsWaveEnded(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetIsWaveEnded(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MaxEnergy MaxEnergyC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MaxEnergy>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> MaxEnergy => MaxEnergyC.Value;
 		public Entity AddMaxEnergy(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
@@ -992,6 +1009,74 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetPercentByMaxRegenerationEnergy(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage PeriodicDamageC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamage => PeriodicDamageC.Value;
+		public Entity AddPeriodicDamage(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamage(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime PeriodicDamageCurrentTimeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamageCurrentTime => PeriodicDamageCurrentTimeC.Value;
+		public Entity AddPeriodicDamageCurrentTime(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamageCurrentTime(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime PeriodicDamageInitialTimeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamageInitialTime => PeriodicDamageInitialTimeC.Value;
+		public Entity AddPeriodicDamageInitialTime(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamageInitialTime(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed ProjectileSpeedC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ProjectileSpeed => ProjectileSpeedC.Value;
+		public Entity AddProjectileSpeed(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetProjectileSpeed(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed>(out _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -1581,6 +1666,12 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return this;
 		}
 
+		public Entity AddPeriodicDamageSystem()
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageSystem());
+			return this;
+		}
+
 		public Entity AddRigidbodyMovementSystem()
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.MovementFeuture.RigidbodyMovementSystem());
@@ -1638,6 +1729,12 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public Entity AddTeleportTakeDamageSystem(_Project.Develop.Runtime.Gameplay.EntitiesCore.CollidersRegistryService collidersRegistry)
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.TeleportTakeDamage.TeleportTakeDamageSystem(collidersRegistry));
+			return this;
+		}
+
+		public Entity AddWaveEndedFlagSystem(_Project.Develop.Runtime.Utilities.Reactive.IReadOnlyReactiveVariable<_Project.Develop.Runtime.Gameplay.Configs.Stages.StageResults> stageResult)
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.WaveEndedFlagSystem(stageResult));
 			return this;
 		}
 	}

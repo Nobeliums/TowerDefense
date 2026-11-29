@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using _Project.Develop.Runtime.Gameplay.Configs;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.Configs.Stages;
@@ -26,7 +27,8 @@ namespace _Project.Develop.Runtime.Utilities.ConfigManagement
             {typeof(LevelListConfig), "Configs/Levels/LevelListConfig"},
             {typeof(PlayerConfig), "Configs/Player/PlayerConfig" },
             {typeof(ExplosionEffectConfig), "Configs/Effects/ExplosionEffectConfig" },
-            {typeof(AbilitiesContainerConfig), "Configs/Abilities/AbilitiesContainerConfig" }
+            {typeof(AbilitiesContainerConfig), "Configs/Abilities/AbilitiesContainerConfig" },
+            {typeof(BuildingsContainerConfig), "Configs/Buildings/BuildingsContainerConfig" }
         };
         
         public ResourcesConfigLoader(ResourceLoadService resources)

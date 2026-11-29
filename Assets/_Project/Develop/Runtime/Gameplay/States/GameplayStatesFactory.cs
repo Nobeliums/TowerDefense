@@ -6,7 +6,8 @@ using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Infrastructure;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Features.Gamecycle;
-using _Project.Develop.Runtime.Gameplay.Configs;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
+using _Project.Develop.Runtime.Gameplay.Features.Buildings;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.GameplayInputHandlers;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
@@ -52,20 +53,16 @@ namespace _Project.Develop.Runtime.Gameplay.States
 		{
 			GameplayStateMachine stateMachine = new GameplayStateMachine();
 
-			PlayerConfig playerConfig = _container.Resolve<ConfigService>().GetConfig<PlayerConfig>();
-
 			IInputHandler playerExplosionInputHandler = new PlayerExplosionInputHandler(
 				_container.Resolve<ExplosionService>(),
 				_container.Resolve<IInputService>(),
 				_container.Resolve<TowerHolderService>());
 
-			IInputHandler minePlacementInputHandler = new MinePlacementInputHandler(
-				_container.Resolve<MinesFactory>(),
-				_container.Resolve<WalletService>(),
-				_container.Resolve<IInputService>(),
-				playerConfig.MineConfig);
+			IInputHandler buildingPlacementInputHandler = new BuildingPlacementInputHandler(
+				_container.Resolve<BuildingService>(),
+				_container.Resolve<IInputService>());
 
-			PreparationState preparationState = CreatePreparationState(minePlacementInputHandler);
+			PreparationState preparationState = CreatePreparationState(buildingPlacementInputHandler);
 			StageProcessState stageProcessState = CreateStageProcessState(playerExplosionInputHandler);
 
 			stateMachine.AddState(preparationState);

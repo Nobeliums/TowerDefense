@@ -1,4 +1,9 @@
 ﻿using _Project.Develop.Runtime.Features.Gamecycle;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
+using _Project.Develop.Runtime.Gameplay.Features.Buildings;
+using _Project.Develop.Runtime.Meta.Configs;
+using _Project.Develop.Runtime.UI.Core.Gameplay.Buildings;
+using _Project.Develop.Runtime.Utilities.ConfigManagement;
 using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Infrastructure;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
@@ -31,7 +36,9 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 				_container.Resolve<GameplayCycle>(), 
 				_container.Resolve<GameplayPopupService>(),
 				_container.Resolve<WaveStartRequestService>(),
-				_container.Resolve<GameResultHandler>());
+				_container.Resolve<GameResultHandler>(),
+				_container.Resolve<ViewFactory>(),
+				_container.Resolve<ConfigService>().GetConfig<BuildingsContainerConfig>());
 		}
 
 		public CurrentStageViewPresenter CreateCurrentStageViewPresenter(GameplayView view)
@@ -55,6 +62,15 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 				view,
 				WalletCurrencyType.Gold,
 				_container.Resolve<WalletService>().GetCurrency(WalletCurrencyType.Gold));
+		}
+
+		public BuildingItemPresenter CreateBuildingItemPresenter(BuildingItemView view, BuildingConfig config)
+		{
+			return new BuildingItemPresenter(
+				view,
+				config,
+				_container.Resolve<BuildingService>(),
+				_container.Resolve<ConfigService>().GetConfig<StartWalletViewConfig>());
 		}
 
 		public WinPopupPresenter CreateWinPopupPresenter(WinPopupView view)

@@ -2,7 +2,6 @@
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using _Project.Develop.Runtime.Utilities.Reactive;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 {
@@ -30,7 +29,6 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 		{
 			if (TimeIsDone(currentTime))
 			{
-				Debug.Log("Attack ended");
 				_inAttackProcess.Value = false;
 				_endAttackEvent.Invoke();
 			}

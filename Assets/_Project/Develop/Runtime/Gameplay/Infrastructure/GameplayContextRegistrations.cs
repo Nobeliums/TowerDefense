@@ -9,6 +9,8 @@ using _Project.Develop.Runtime.Meta.Features.Abilities;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
+using _Project.Develop.Runtime.Gameplay.Features.Buildings;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Features.Tower;
 using _Project.Develop.Runtime.Gameplay.States;
@@ -55,7 +57,8 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 			container.RegistryAsSingle(CreateGameplayStatesFactory);
 			container.RegistryAsSingle(CreateGameResultHandler);
 			container.RegistryAsSingle(CreateTowerFactory);
-			container.RegistryAsSingle(CreateMinesFactory);
+			container.RegistryAsSingle(CreateBuildingsFactory);
+			container.RegistryAsSingle(CreateBuildingService);
 			container.RegistryAsSingle(CreateFirstEnemiesOnWaveDamageAbilityService).NonLazy();
 		}
 
@@ -68,8 +71,14 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 		private static TowerFactory CreateTowerFactory(DIContainer c)
 			=> new TowerFactory(c);
 
-		private static MinesFactory CreateMinesFactory(DIContainer c)
-			=> new MinesFactory(c);
+		private static BuildingService CreateBuildingService(DIContainer c)
+			=> new BuildingService(
+				c.Resolve<BuildingsFactory>(),
+				c.Resolve<ConfigService>().GetConfig<BuildingsContainerConfig>(),
+				c.Resolve<WalletService>());
+
+		private static BuildingsFactory CreateBuildingsFactory(DIContainer c)
+			=> new BuildingsFactory(c);
 
 		private static GameResultHandler CreateGameResultHandler(DIContainer c)
 		{

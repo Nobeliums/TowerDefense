@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804b8b99ae1276f47b60c7fa8db4f1c3, type: 3}
+  m_Name: MineBuildingConfig
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Mine
+  <Icon>k__BackingField: {fileID: 21300000, guid: 6c62538b304ed4af1904527d954ce735, type: 3}
+  <Price>k__BackingField:
+    <Amount>k__BackingField: 10
+    <Currency>k__BackingField: 0
+  <TriggerDistance>k__BackingField: 1
+  <ExplosionConfig>k__BackingField: {fileID: 11400000, guid: e5b105aa1b2a8014abcb891119b25924, type: 2}

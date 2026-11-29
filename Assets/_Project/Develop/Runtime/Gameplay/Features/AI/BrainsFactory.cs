@@ -90,6 +90,28 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
 			return brain;
 		}
 
+		public StateMachineBrain CreateTurretBrain(Entity entity)
+		{
+			FindTargetState findTargetState = new FindTargetState(
+				new NearestDamageableTargetSelector(entity),
+				_entitiesLifeContext,
+				entity);
+
+			AIStateMachine attackStateMachine = CreateAutoAttackStateMachine(entity);
+
+			AIParallelState parallelState = new AIParallelState(findTargetState, attackStateMachine);
+
+			AIStateMachine rootStateMachine = new AIStateMachine();
+
+			rootStateMachine.AddState(parallelState);
+
+			StateMachineBrain brain = new StateMachineBrain(rootStateMachine);
+
+			_aiBrainsContext.SetFor(entity, brain);
+
+			return brain;
+		}
+
 		public StateMachineBrain CreateMoveToTowerBrain(Entity entity)
 		{
 			AIStateMachine moveStateMachine =  CreateMoveToTowerStateMachine(entity);

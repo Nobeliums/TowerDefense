@@ -65,6 +65,16 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 		public ReactiveVariable<float> Value;
 	}
 
+	public class ProjectilePrefabPath : IEntityComponent
+	{
+		public string Value;
+	}
+
+	public class AttackRange : IEntityComponent
+	{
+		public ReactiveVariable<float> Value;
+	}
+
 	public class MustCancelAttack : IEntityComponent
 	{
 		public ICompositeCondition Value;

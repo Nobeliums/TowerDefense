@@ -15,6 +15,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 		private ReactiveEvent _attackDelayEndEvent;
 		private ReactiveVariable<float> _damage;
 		private ReactiveVariable<float> _projectileSpeed;
+		private string _projectilePrefabPath;
 		private Transform _shootPoint;
 
 		private IDisposable _attackDelayEndDisposable;
@@ -29,6 +30,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 			_attackDelayEndEvent = entity.AttackDelayEndEvent;
 			_damage = entity.InstantAttackDamage;
 			_projectileSpeed = entity.ProjectileSpeed;
+			_projectilePrefabPath = entity.ProjectilePrefabPath;
 			_shootPoint = entity.ShootPoint;
 			_entity = entity;
 
@@ -42,6 +44,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 				_shootPoint.forward,
 				_damage.Value,
 				_projectileSpeed.Value,
+				_projectilePrefabPath,
 				_entity);
 		}
 

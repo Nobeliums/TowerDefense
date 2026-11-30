@@ -122,6 +122,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange AttackRangeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackRange => AttackRangeC.Value;
+		public Entity AddAttackRange(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetAttackRange(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange>(out _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage BaseExplosionDamageC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> BaseExplosionDamage => BaseExplosionDamageC.Value;
 		public Entity AddBaseExplosionDamage(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
@@ -1060,6 +1077,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetPeriodicDamageInitialTime(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath ProjectilePrefabPathC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath>();
+		public System.String ProjectilePrefabPath => ProjectilePrefabPathC.Value;
+		public Entity AddProjectilePrefabPath(System.String value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath();
+			component.Value = value;
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetProjectilePrefabPath(out System.String component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath>(out _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}

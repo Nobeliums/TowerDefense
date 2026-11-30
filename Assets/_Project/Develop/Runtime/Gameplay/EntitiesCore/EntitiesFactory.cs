@@ -206,12 +206,12 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddNewWaveHealSystem(stageProviderService.CurrentStageNumber);
 		}
 
-		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, float speed, Entity owner)
+		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, float speed, string prefabPath, Entity owner)
 		{
 			Entity entity = CreateEmpty();
 
 			MonoEntity monoEntity =
-				_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Projectiles/Projectile");
+				_monoEntitiesFactory.Create(entity, position, prefabPath);
 
 			entity
 				.AddMoveDirection(new ReactiveVariable<Vector3>(direction))
@@ -332,8 +332,107 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddSpawnProcessTimerSystem()
 				.AddSelfReleaseSystem(_entitiesContext)
 				.AddExplosionTriggerSystem(Layers.CharacterMask, _container.Resolve<ExplosionService>());
-			
-			
+
+
+			return entity;
+		}
+
+		public Entity CreateShooterEntity(Vector3 position, ShooterConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Enemies/Shooter");
+
+			entity
+				.AddMoveDirection()
+				.AddMoveSpeed(new ReactiveVariable<float>(config.MovementConfig.MoveSpeed))
+				.AddRotateDirection()
+				.AddIsMoving()
+				.AddRotateSpeed(new ReactiveVariable<float>(config.MovementConfig.RotationSpeed))
+				.AddMaxHealth(new ReactiveVariable<float>(config.HealthConfig.MaxHealth))
+				.AddCurrentHealth(new ReactiveVariable<float>(config.HealthConfig.StartHealth))
+				.AddIsDead(new ReactiveVariable<bool>(false))
+				.AddInDeathProcess(new ReactiveVariable<bool>(false))
+				.AddDeathProcessInitialTime(new ReactiveVariable<float>(config.HealthConfig.DeathProcessInitialTime))
+				.AddDeathProcessCurrentTime()
+				.AddSpawnInitialTime(new ReactiveVariable<float>(config.SpawnProcessInitialTime))
+				.AddSpawnCurrentTime()
+				.AddInSpawnProcess(new ReactiveVariable<bool>(false))
+				.AddTakeDamageRequest()
+				.AddTakeDamageEvent()
+				.AddCurrentTarget()
+				.AddAttackRange(new ReactiveVariable<float>(config.AttackRange))
+				.AddStartAttackRequest()
+				.AddStartAttackEvent()
+				.AddAttackProcessInitialTime(new ReactiveVariable<float>(config.AttackConfig.InitialAttackTime))
+				.AddAttackProcessCurrentTime()
+				.AddInAttackProcess(new ReactiveVariable<bool>(false))
+				.AddAttackDelayTime(new ReactiveVariable<float>(config.AttackConfig.AttackDelayTime))
+				.AddAttackDelayEndEvent()
+				.AddEndAttackEvent()
+				.AddAttackCanceledEvent()
+				.AddAttackCooldownInitialTime(new ReactiveVariable<float>(config.AttackConfig.AttackCooldownInitialTime))
+				.AddAttackCooldownCurrentTime()
+				.AddInAttackCooldown(new ReactiveVariable<bool>(false))
+				.AddInstantAttackDamage(new ReactiveVariable<float>(config.AttackConfig.Damage))
+				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed))
+				.AddProjectilePrefabPath(config.ProjectilePrefabPath);
+
+			ICompositeCondition canMove = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition canRotate = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition mustDie = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentHealth.Value <= 0f));
+
+			ICompositeCondition mustRelease = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value))
+				.AddCondition(new FuncCondition(() => entity.InDeathProcess.Value == false));
+
+			ICompositeCondition canApplyDamage = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition canStartAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackCooldown.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			ICompositeCondition mustCancelAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value));
+
+			entity
+				.AddCanMove(canMove)
+				.AddCanRotate(canRotate)
+				.AddMustDie(mustDie)
+				.AddMustSelfRelease(mustRelease)
+				.AddCanApplyDamage(canApplyDamage)
+				.AddCanStartAttack(canStartAttack)
+				.AddMustCancelAttack(mustCancelAttack);
+
+			entity
+				.AddRigidbodyMovementSystem()
+				.AddRigidbodyRotationSystem()
+				.AddApplyDamageSystem()
+				.AddDeathSystem()
+				.AddDeathProcessTimerSystem()
+				.AddSpawnProcessTimerSystem()
+				.AddStartAttackSystem()
+				.AddAttackProcessTimerSystem()
+				.AddAttackDelayEndTriggerSystem()
+				.AddEndAttackSystem()
+				.AddAttackCancelSystem()
+				.AddAttackCooldownTimerSystem()
+				.AddInstantShootSystem(this)
+				.AddSelfReleaseSystem(_entitiesContext);
+
 			return entity;
 		}
 
@@ -359,7 +458,8 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddAttackCooldownCurrentTime()
 				.AddInAttackCooldown(new ReactiveVariable<bool>(false))
 				.AddInstantAttackDamage(new ReactiveVariable<float>(config.Damage))
-				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed));
+				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed))
+				.AddProjectilePrefabPath(config.ProjectilePrefabPath);
 
 			ICompositeCondition canRotate = new CompositeCondition()
 				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));

@@ -1,6 +1,6 @@
-namespace _Project.Develop.Runtime.Meta.Features.Abilities
+namespace _Project.Develop.Runtime.Meta.Features.Upgrades
 {
-	public enum AbilityType
+	public enum UpgradeType
 	{
 		NewWaveHeal = 0,
 		FirstEnemiesOnWaveDamage = 1,

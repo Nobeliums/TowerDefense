@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 052cb6fde3d103a41b2545ff28cc8e40, type: 3}
-  m_Name: FirstEnemiesOnWaveDamageAbilityConfig
+  m_Name: FirstEnemiesOnWaveDamageUpgradeConfig
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Air support
   <Description>k__BackingField: Damage some enemies on every new wave

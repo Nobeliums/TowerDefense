@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Develop.Runtime.UI.Core.MainMenu.AbilitiesShop
+namespace _Project.Develop.Runtime.UI.Core.MainMenu.UpgradesShop
 {
 	public class ShopItemView : MonoBehaviour, IView
 	{

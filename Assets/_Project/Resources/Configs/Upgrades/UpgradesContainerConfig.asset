@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 11e35fa42f6554c4cbadaf7a5933582e, type: 3}
-  m_Name: AbilitiesContainerConfig
+  m_Name: UpgradesContainerConfig
   m_EditorClassIdentifier: 
-  _abilities:
+  _upgrades:
   - {fileID: 11400000, guid: cf90d5ec9feb87741ae61fba3219dfce, type: 2}
   - {fileID: 11400000, guid: 00a89d32a2c58854ea863a3565a2e0fc, type: 2}
   - {fileID: 11400000, guid: cedde30ff080bcf459667ed7ac5c53f5, type: 2}

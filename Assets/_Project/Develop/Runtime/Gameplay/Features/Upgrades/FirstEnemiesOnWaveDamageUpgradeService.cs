@@ -7,43 +7,43 @@ using _Project.Develop.Runtime.Gameplay.Features.SpawnFeatures;
 using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Features.TeamsFeutere;
 using _Project.Develop.Runtime.Infrastructure.DI;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using UnityEngine;
 
-namespace _Project.Develop.Runtime.Gameplay.Features.Abilities
+namespace _Project.Develop.Runtime.Gameplay.Features.Upgrades
 {
-	public class FirstEnemiesOnWaveDamageAbilityService : IInitializable, IDisposable
+	public class FirstEnemiesOnWaveDamageUpgradeService : IInitializable, IDisposable
 	{
-		private readonly AbilityService _abilityService;
+		private readonly UpgradeService _upgradeService;
 		private readonly EntitiesLifeContext _entitiesLifeContext;
 		private readonly StageProviderService _stageProviderService;
 
 		private readonly Dictionary<Entity, IDisposable> _waitingForSpawnEnd = new();
 
-		private FirstEnemiesOnWaveDamageAbilityConfig _config;
+		private FirstEnemiesOnWaveDamageUpgradeConfig _config;
 		private IDisposable _stageNumberDisposable;
 		private int _damagedOnWaveCount;
 		private bool _isActive;
 
-		public FirstEnemiesOnWaveDamageAbilityService(
-			AbilityService abilityService,
+		public FirstEnemiesOnWaveDamageUpgradeService(
+			UpgradeService upgradeService,
 			EntitiesLifeContext entitiesLifeContext,
 			StageProviderService stageProviderService)
 		{
-			_abilityService = abilityService;
+			_upgradeService = upgradeService;
 			_entitiesLifeContext = entitiesLifeContext;
 			_stageProviderService = stageProviderService;
 		}
 
 		public void Initialize()
 		{
-			if (_abilityService.TryGetAbility(AbilityType.FirstEnemiesOnWaveDamage, out AbilityConfig abilityConfig) == false)
+			if (_upgradeService.TryGetUpgrade(UpgradeType.FirstEnemiesOnWaveDamage, out UpgradeConfig upgradeConfig) == false)
 				return;
 
-			if (abilityConfig is not FirstEnemiesOnWaveDamageAbilityConfig config)
+			if (upgradeConfig is not FirstEnemiesOnWaveDamageUpgradeConfig config)
 			{
-				Debug.LogError($"{AbilityType.FirstEnemiesOnWaveDamage} config has wrong type: {abilityConfig.GetType().Name}");
+				Debug.LogError($"{UpgradeType.FirstEnemiesOnWaveDamage} config has wrong type: {upgradeConfig.GetType().Name}");
 				return;
 			}
 

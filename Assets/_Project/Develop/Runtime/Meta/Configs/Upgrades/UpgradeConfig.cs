@@ -1,12 +1,12 @@
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.ShopManagement;
 using UnityEngine;
 
-namespace _Project.Develop.Runtime.Meta.Configs.Abilities
+namespace _Project.Develop.Runtime.Meta.Configs.Upgrades
 {
-	public abstract class AbilityConfig : ScriptableObject
+	public abstract class UpgradeConfig : ScriptableObject
 	{
-		public abstract AbilityType Type { get; }
+		public abstract UpgradeType Type { get; }
 
 		[field: SerializeField] public string Name { get; private set; }
 		[field: SerializeField, TextArea] public string Description { get; private set; }

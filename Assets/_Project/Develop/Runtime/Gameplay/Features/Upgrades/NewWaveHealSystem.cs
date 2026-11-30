@@ -3,7 +3,7 @@ using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using _Project.Develop.Runtime.Utilities.Reactive;
 
-namespace _Project.Develop.Runtime.Gameplay.Features.Abilities
+namespace _Project.Develop.Runtime.Gameplay.Features.Upgrades
 {
 	public class NewWaveHealSystem : IInitializableSystem, IDisposableSystem
 	{

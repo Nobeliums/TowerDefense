@@ -1,24 +1,24 @@
 using System;
 using _Project.Develop.Runtime.Meta.Configs;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.ShopManagement;
 using _Project.Develop.Runtime.UI.Presenters;
 
-namespace _Project.Develop.Runtime.UI.Core.MainMenu.AbilitiesShop
+namespace _Project.Develop.Runtime.UI.Core.MainMenu.UpgradesShop
 {
 	public class ShopItemPresenter : IPresenter
 	{
-		public event Action<AbilityConfig> Purchased;
-		public event Action<AbilityConfig> NotEnoughCurrency;
+		public event Action<UpgradeConfig> Purchased;
+		public event Action<UpgradeConfig> NotEnoughCurrency;
 
 		private readonly ShopItemView _view;
-		private readonly AbilityConfig _config;
+		private readonly UpgradeConfig _config;
 		private readonly ShopService _shopService;
 		private readonly StartWalletViewConfig _walletViewConfig;
 
 		public ShopItemPresenter(
 			ShopItemView view,
-			AbilityConfig config,
+			UpgradeConfig config,
 			ShopService shopService,
 			StartWalletViewConfig walletViewConfig)
 		{

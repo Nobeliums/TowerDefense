@@ -996,11 +996,11 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
-		public _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal NewWaveHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal>();
+		public _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal NewWaveHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> NewWaveHeal => NewWaveHealC.Value;
 		public Entity AddNewWaveHeal(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
 		{
-			var component = new _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal();
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal();
 			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
 			AddComponent(component);
 			return this;
@@ -1008,7 +1008,7 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 
 		public bool TryGetNewWaveHeal(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
-			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal>(out _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHeal rawComponent);
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal>(out _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -1696,7 +1696,7 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 
 		public Entity AddNewWaveHealSystem(_Project.Develop.Runtime.Utilities.Reactive.IReadOnlyReactiveVariable<System.Int32> currentStageNumber)
 		{
-			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Abilities.NewWaveHealSystem(currentStageNumber));
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHealSystem(currentStageNumber));
 			return this;
 		}
 

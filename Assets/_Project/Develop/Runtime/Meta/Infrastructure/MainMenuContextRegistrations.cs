@@ -3,8 +3,8 @@ using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Meta.Features.LevelSelection;
 using _Project.Develop.Runtime.Meta.Features.LevelsProgression;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.ShopManagement;
 using _Project.Develop.Runtime.UI.Core;
 using _Project.Develop.Runtime.UI.Core.MainMenu;
@@ -66,7 +66,7 @@ namespace _Project.Develop.Runtime.Meta.Infrastructure
 		private static ShopService CreateShopService(DIContainer c)
 			=> new ShopService(
 				c.Resolve<WalletService>(),
-				c.Resolve<AbilityService>(),
-				c.Resolve<ConfigService>().GetConfig<AbilitiesContainerConfig>());
+				c.Resolve<UpgradeService>(),
+				c.Resolve<ConfigService>().GetConfig<UpgradesContainerConfig>());
 	}
 }

@@ -1,5 +1,4 @@
 using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
-using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
 using _Project.Develop.Runtime.Meta.Features.ShopManagement;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
@@ -24,34 +23,28 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Buildings
 			_buildingFactory = buildingFactory;
 			_containerConfig = containerConfig;
 			_walletService = walletService;
-			CurrentBuilding.Value = BuildingType.Turret;
 		}
 
 		public ReactiveVariable<BuildingType> CurrentBuilding { get; set; } = new();
 
-		public bool TryBuild(Vector3 position)
+		public void Build(Vector3 position)
+		{
+			BuildingConfig config = _containerConfig.GetBy(CurrentBuilding.Value);
+
+			_buildingFactory.Create(position, config);
+			
+			_walletService.Debit(config.Price.Amount, config.Price.Currency);
+		}
+
+		public bool CanBuild(Vector3 position)
 		{
 			if (CurrentBuilding.Value == BuildingType.None)
 				return false;
-
-			BuildingConfig config = _containerConfig.GetBy(CurrentBuilding.Value);
 			
-			if (CanBuild(position, config) == false)
-				return false;
-
-			Entity entity = _buildingFactory.Create(position, config);
-			
-			_walletService.Debit(config.Price.Amount, config.Price.Currency);
-
-			return true;
-		}
-
-		private bool CanBuild(Vector3 position, BuildingConfig config)
-		{
 			if (Physics.OverlapSphereNonAlloc(position, CheckRadius, _buildingChecker, Layers.CharacterMask) > 0)
 				return false;
 
-			ShopItemPrice price = config.Price;
+			ShopItemPrice price = _containerConfig.GetBy(CurrentBuilding.Value).Price;
 
 			if (_walletService.IsEnough(price.Amount, price.Currency) == false)
 				return false;

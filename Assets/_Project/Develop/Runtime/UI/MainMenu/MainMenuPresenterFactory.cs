@@ -1,10 +1,10 @@
 ﻿using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Meta.Configs;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.LevelSelection;
 using _Project.Develop.Runtime.Meta.Features.ShopManagement;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
-using _Project.Develop.Runtime.UI.Core.MainMenu.AbilitiesShop;
+using _Project.Develop.Runtime.UI.Core.MainMenu.UpgradesShop;
 using _Project.Develop.Runtime.UI.Core.Popups;
 using _Project.Develop.Runtime.UI.Presenters;
 using _Project.Develop.Runtime.Utilities.ConfigManagement;
@@ -34,11 +34,11 @@ namespace _Project.Develop.Runtime.UI.Core.MainMenu
 				_container.Resolve<ICoroutinePerformer>());
 		}
 
-		public ShopItemPresenter CreateShopItemPresenter(ShopItemView view, AbilityConfig ability)
+		public ShopItemPresenter CreateShopItemPresenter(ShopItemView view, UpgradeConfig upgrade)
 		{
 			return new ShopItemPresenter(
 				view,
-				ability,
+				upgrade,
 				_container.Resolve<ShopService>(),
 				_container.Resolve<ConfigService>().GetConfig<StartWalletViewConfig>());
 		}
@@ -52,7 +52,7 @@ namespace _Project.Develop.Runtime.UI.Core.MainMenu
 				this,
 				_container.Resolve<WalletService>(),
 				_container.Resolve<PlayerDataProvider>(),
-				_container.Resolve<ConfigService>().GetConfig<AbilitiesContainerConfig>());
+				_container.Resolve<ConfigService>().GetConfig<UpgradesContainerConfig>());
 		}
 	}
 }

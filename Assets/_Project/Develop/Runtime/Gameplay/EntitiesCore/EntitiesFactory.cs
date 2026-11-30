@@ -4,8 +4,8 @@ using _Project.Develop.Runtime.Gameplay.Configs.Entities;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.TeamsFeutere;
 using _Project.Develop.Runtime.Gameplay.Features.Tower;
 using _Project.Develop.Runtime.Infrastructure.DI;
@@ -140,7 +140,7 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddDeathSystem();
 
 			AddHeal(entity);
-			AddNewWaveHealAbility(entity);
+			AddNewWaveHealUpgrade(entity);
 			AddClickExplosion(entity);
 
 			return entity;
@@ -160,14 +160,14 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 
 		private float GetClickExplosionDamageBonusPercent()
 		{
-			AbilityService abilityService = _container.Resolve<AbilityService>();
+			UpgradeService upgradeService = _container.Resolve<UpgradeService>();
 
-			if (abilityService.TryGetAbility(AbilityType.ClickExplosionDamageBonus, out AbilityConfig abilityConfig) == false)
+			if (upgradeService.TryGetUpgrade(UpgradeType.ClickExplosionDamageBonus, out UpgradeConfig upgradeConfig) == false)
 				return 0f;
 
-			if (abilityConfig is not ClickExplosionDamageBonusAbilityConfig bonusConfig)
+			if (upgradeConfig is not ClickExplosionDamageBonusUpgradeConfig bonusConfig)
 			{
-				Debug.LogError($"{AbilityType.ClickExplosionDamageBonus} config has wrong type: {abilityConfig.GetType().Name}");
+				Debug.LogError($"{UpgradeType.ClickExplosionDamageBonus} config has wrong type: {upgradeConfig.GetType().Name}");
 				return 0f;
 			}
 
@@ -186,16 +186,16 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddHealSystem();
 		}
 
-		private void AddNewWaveHealAbility(Entity entity)
+		private void AddNewWaveHealUpgrade(Entity entity)
 		{
-			AbilityService abilityService = _container.Resolve<AbilityService>();
+			UpgradeService upgradeService = _container.Resolve<UpgradeService>();
 
-			if (abilityService.TryGetAbility(AbilityType.NewWaveHeal, out AbilityConfig abilityConfig) == false)
+			if (upgradeService.TryGetUpgrade(UpgradeType.NewWaveHeal, out UpgradeConfig upgradeConfig) == false)
 				return;
 
-			if (abilityConfig is not NewWaveHealAbilityConfig healConfig)
+			if (upgradeConfig is not NewWaveHealUpgradeConfig healConfig)
 			{
-				Debug.LogError($"{AbilityType.NewWaveHeal} config has wrong type: {abilityConfig.GetType().Name}");
+				Debug.LogError($"{UpgradeType.NewWaveHeal} config has wrong type: {upgradeConfig.GetType().Name}");
 				return;
 			}
 

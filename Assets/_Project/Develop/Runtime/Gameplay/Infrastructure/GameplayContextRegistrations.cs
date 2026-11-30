@@ -3,9 +3,10 @@ using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
-using _Project.Develop.Runtime.Gameplay.Features.Abilities;
+using _Project.Develop.Runtime.Gameplay.Features.AbilityFeature;
+using _Project.Develop.Runtime.Gameplay.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.AI;
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
@@ -55,16 +56,18 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 			container.RegistryAsSingle(CreateWaveStartRequestService);
 			container.RegistryAsSingle(CreateTowerHolderService).NonLazy();
 			container.RegistryAsSingle(CreateGameplayStatesFactory);
-			container.RegistryAsSingle(CreateGameResultHandler);
+			container.RegistryAsSingle(CreateGameResultBroadcaster);
 			container.RegistryAsSingle(CreateTowerFactory);
 			container.RegistryAsSingle(CreateBuildingsFactory);
 			container.RegistryAsSingle(CreateBuildingService);
-			container.RegistryAsSingle(CreateFirstEnemiesOnWaveDamageAbilityService).NonLazy();
+			container.RegistryAsSingle(CreateActiveAbilitiesFactory);
+			container.RegistryAsSingle(CreateActiveAbilityService).NonLazy();
+			container.RegistryAsSingle(CreateFirstEnemiesOnWaveDamageUpgradeService).NonLazy();
 		}
 
-		private static FirstEnemiesOnWaveDamageAbilityService CreateFirstEnemiesOnWaveDamageAbilityService(DIContainer c)
-			=> new FirstEnemiesOnWaveDamageAbilityService(
-				c.Resolve<AbilityService>(),
+		private static FirstEnemiesOnWaveDamageUpgradeService CreateFirstEnemiesOnWaveDamageUpgradeService(DIContainer c)
+			=> new FirstEnemiesOnWaveDamageUpgradeService(
+				c.Resolve<UpgradeService>(),
 				c.Resolve<EntitiesLifeContext>(),
 				c.Resolve<StageProviderService>());
 
@@ -77,25 +80,17 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 				c.Resolve<ConfigService>().GetConfig<BuildingsContainerConfig>(),
 				c.Resolve<WalletService>());
 
+		private static ActiveAbilitiesFactory CreateActiveAbilitiesFactory(DIContainer c)
+			=> new ActiveAbilitiesFactory(c);
+
+		private static ActiveAbilityService CreateActiveAbilityService(DIContainer c)
+			=> new ActiveAbilityService(c.Resolve<ActiveAbilitiesFactory>());
+
 		private static BuildingsFactory CreateBuildingsFactory(DIContainer c)
 			=> new BuildingsFactory(c);
 
-		private static GameResultHandler CreateGameResultHandler(DIContainer c)
-		{
-			int levelNumber = c.Resolve<GameplayInputArgs>().LevelNumber;
-			LevelConfig levelConfig = c.Resolve<ConfigService>().GetConfig<LevelListConfig>().GetBy(levelNumber);
-
-			return new GameResultHandler(
-				c.Resolve<GameStatisticsService>(),
-				c.Resolve<PlayerDataProvider>(),
-				c.Resolve<ICoroutinePerformer>(),
-				c.Resolve<WalletService>(),
-				c.Resolve<LevelsProgressionService>(),
-				c.Resolve<TowerHolderService>(),
-				levelNumber,
-				levelConfig.WinReward,
-				levelConfig.PerfectWinDiamondReward);
-		}
+		private static GameResultBroadcaster CreateGameResultBroadcaster(DIContainer c)
+			=> new GameResultBroadcaster();
 
 		private static EnemiesFactory CreateEnemiesFactory(DIContainer c)
 			=> new EnemiesFactory(c);

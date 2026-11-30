@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using _Project.Develop.Runtime.Meta.Features.Abilities;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
 
 namespace _Project.Develop.Runtime.Utilities.DataManagment
@@ -13,6 +13,6 @@ namespace _Project.Develop.Runtime.Utilities.DataManagment
 
 		public List<int> CompletedLevels = new();
 
-		public List<AbilityType> PurchasedAbilities = new();
+		public List<UpgradeType> PurchasedUpgrades = new();
 	}
 }

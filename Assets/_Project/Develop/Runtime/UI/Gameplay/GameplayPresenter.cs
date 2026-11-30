@@ -19,7 +19,7 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 		private readonly GameplayCycle _gameplayCycle;
 		private readonly GameplayPopupService _gameplayPopupService;
 		private readonly WaveStartRequestService _waveStartRequestService;
-		private readonly GameResultHandler _gameResultHandler;
+		private readonly GameResultBroadcaster _gameResultBroadcaster;
 		private readonly ViewFactory _viewFactory;
 		private readonly BuildingsContainerConfig _buildingsContainerConfig;
 
@@ -35,7 +35,7 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 			GameplayCycle gameplayCycle,
 			GameplayPopupService gameplayPopupService,
 			WaveStartRequestService waveStartRequestService,
-			GameResultHandler gameResultHandler,
+			GameResultBroadcaster gameResultBroadcaster,
 			ViewFactory viewFactory,
 			BuildingsContainerConfig buildingsContainerConfig)
 		{
@@ -44,7 +44,7 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 			_gameplayCycle = gameplayCycle;
 			_gameplayPopupService = gameplayPopupService;
 			_waveStartRequestService = waveStartRequestService;
-			_gameResultHandler = gameResultHandler;
+			_gameResultBroadcaster = gameResultBroadcaster;
 			_viewFactory = viewFactory;
 			_buildingsContainerConfig = buildingsContainerConfig;
 		}
@@ -52,8 +52,8 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 		public void Initialize()
 		{
 			_gameplayView.StartWaveClick += OnStartWaveClicked;
-			_gameResultHandler.Won += OnWon;
-			_gameResultHandler.Defeated += OnDefeated;
+			_gameResultBroadcaster.Won += OnWon;
+			_gameResultBroadcaster.Defeated += OnDefeated;
 
 			_gameplayView.SetStartWaveButtonActive(_waveStartRequestService.IsNewWaveStartAvailable.Value);
 			_gameplayView.SetBuildingPanelActive(_waveStartRequestService.IsNewWaveStartAvailable.Value);
@@ -76,8 +76,8 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 		public void Dispose()
 		{
 			_gameplayView.StartWaveClick -= OnStartWaveClicked;
-			_gameResultHandler.Won -= OnWon;
-			_gameResultHandler.Defeated -= OnDefeated;
+			_gameResultBroadcaster.Won -= OnWon;
+			_gameResultBroadcaster.Defeated -= OnDefeated;
 
 			foreach (IDisposable disposable in _disposables)
 			{

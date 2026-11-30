@@ -7,7 +7,7 @@ using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.Configs.Stages;
 using _Project.Develop.Runtime.Meta.Configs;
-using _Project.Develop.Runtime.Meta.Configs.Abilities;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
 using _Project.Develop.Runtime.Utilities.ResourcesManagement;
 using UnityEngine;
 
@@ -27,7 +27,7 @@ namespace _Project.Develop.Runtime.Utilities.ConfigManagement
             {typeof(LevelListConfig), "Configs/Levels/LevelListConfig"},
             {typeof(PlayerConfig), "Configs/Player/PlayerConfig" },
             {typeof(ExplosionEffectConfig), "Configs/Effects/ExplosionEffectConfig" },
-            {typeof(AbilitiesContainerConfig), "Configs/Abilities/AbilitiesContainerConfig" },
+            {typeof(UpgradesContainerConfig), "Configs/Upgrades/UpgradesContainerConfig" },
             {typeof(BuildingsContainerConfig), "Configs/Buildings/BuildingsContainerConfig" }
         };
         

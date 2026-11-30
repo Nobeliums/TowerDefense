@@ -36,7 +36,7 @@ namespace _Project.Develop.Runtime.UI.Core.Gameplay
 				_container.Resolve<GameplayCycle>(), 
 				_container.Resolve<GameplayPopupService>(),
 				_container.Resolve<WaveStartRequestService>(),
-				_container.Resolve<GameResultHandler>(),
+				_container.Resolve<GameResultBroadcaster>(),
 				_container.Resolve<ViewFactory>(),
 				_container.Resolve<ConfigService>().GetConfig<BuildingsContainerConfig>());
 		}

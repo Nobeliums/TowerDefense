@@ -122,6 +122,40 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange AttackRangeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackRange => AttackRangeC.Value;
+		public Entity AddAttackRange(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetAttackRange(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange>(out _Project.Develop.Runtime.Gameplay.Features.Attack.AttackRange rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage BaseExplosionDamageC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> BaseExplosionDamage => BaseExplosionDamageC.Value;
+		public Entity AddBaseExplosionDamage(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetBaseExplosionDamage(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage>(out _Project.Develop.Runtime.Gameplay.Features.Explosion.BaseExplosionDamage rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.Sensors.BodyCollider BodyColliderC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Sensors.BodyCollider>();
 		public UnityEngine.CapsuleCollider BodyCollider => BodyColliderC.Value;
 		public Entity AddBodyCollider(UnityEngine.CapsuleCollider value = default)
@@ -169,6 +203,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetCanApplyDamage(out _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.ApplyDamage.CanApplyDamage>(out _Project.Develop.Runtime.Gameplay.Features.ApplyDamage.CanApplyDamage rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal CanHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal>();
+		public _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition CanHeal => CanHealC.Value;
+		public Entity AddCanHeal(_Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal();
+			component.Value = value;
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetCanHeal(out _Project.Develop.Runtime.Utilities.Conditions.ICompositeCondition component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal>(out _Project.Develop.Runtime.Gameplay.Features.Heal.CanHeal rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -479,6 +530,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusPercent ExplosionDamageBonusPercentC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusPercent>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ExplosionDamageBonusPercent => ExplosionDamageBonusPercentC.Value;
+		public Entity AddExplosionDamageBonusPercent(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusPercent();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetExplosionDamageBonusPercent(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusPercent>(out _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusPercent rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionRadius ExplosionRadiusC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionRadius>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ExplosionRadius => ExplosionRadiusC.Value;
 		public Entity AddExplosionRadius(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
@@ -509,6 +577,40 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetExplosionTriggerDistance(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionTriggerDistance>(out _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionTriggerDistance rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent HealEventC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> HealEvent => HealEventC.Value;
+		public Entity AddHealEvent(_Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetHealEvent(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent>(out _Project.Develop.Runtime.Gameplay.Features.Heal.HealEvent rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest HealRequestC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> HealRequest => HealRequestC.Value;
+		public Entity AddHealRequest(_Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetHealRequest(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest>(out _Project.Develop.Runtime.Gameplay.Features.Heal.HealRequest rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -724,6 +826,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return this;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded IsWaveEndedC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsWaveEnded => IsWaveEndedC.Value;
+		public Entity AddIsWaveEnded(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetIsWaveEnded(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.IsWaveEnded rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MaxEnergy MaxEnergyC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MaxEnergy>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> MaxEnergy => MaxEnergyC.Value;
 		public Entity AddMaxEnergy(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
@@ -771,6 +890,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetMinPercentOfEnergyToTeleport(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MinPercentOfEnergyToTeleport>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.MinPercentOfEnergyToTeleport rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Explosion.ModifiedExplosionDamage ModifiedExplosionDamageC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ModifiedExplosionDamage>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ModifiedExplosionDamage => ModifiedExplosionDamageC.Value;
+		public Entity AddModifiedExplosionDamage(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Explosion.ModifiedExplosionDamage();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetModifiedExplosionDamage(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Explosion.ModifiedExplosionDamage>(out _Project.Develop.Runtime.Gameplay.Features.Explosion.ModifiedExplosionDamage rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -860,6 +996,23 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return result;
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal NewWaveHealC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> NewWaveHeal => NewWaveHealC.Value;
+		public Entity AddNewWaveHeal(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetNewWaveHeal(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal>(out _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHeal rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy PercentByMaxRegenerationEnergyC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy>();
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PercentByMaxRegenerationEnergy => PercentByMaxRegenerationEnergyC.Value;
 		public Entity AddPercentByMaxRegenerationEnergy(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
@@ -873,6 +1026,91 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public bool TryGetPercentByMaxRegenerationEnergy(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
 		{
 			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy>(out _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.Energy.PercentByMaxRegenerationEnergy rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage PeriodicDamageC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamage => PeriodicDamageC.Value;
+		public Entity AddPeriodicDamage(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamage(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamage rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime PeriodicDamageCurrentTimeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamageCurrentTime => PeriodicDamageCurrentTimeC.Value;
+		public Entity AddPeriodicDamageCurrentTime(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamageCurrentTime(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageCurrentTime rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime PeriodicDamageInitialTimeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> PeriodicDamageInitialTime => PeriodicDamageInitialTimeC.Value;
+		public Entity AddPeriodicDamageInitialTime(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetPeriodicDamageInitialTime(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime>(out _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageInitialTime rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath ProjectilePrefabPathC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath>();
+		public System.String ProjectilePrefabPath => ProjectilePrefabPathC.Value;
+		public Entity AddProjectilePrefabPath(System.String value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath();
+			component.Value = value;
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetProjectilePrefabPath(out System.String component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath>(out _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectilePrefabPath rawComponent);
+			component = result ? rawComponent.Value : default;
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed ProjectileSpeedC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed>();
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ProjectileSpeed => ProjectileSpeedC.Value;
+		public Entity AddProjectileSpeed(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value = default)
+		{
+			var component = new _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed();
+			component.Value = value ?? new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>();
+			AddComponent(component);
+			return this;
+		}
+
+		public bool TryGetProjectileSpeed(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> component)
+		{
+			bool result = TryGetComponent<_Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed>(out _Project.Develop.Runtime.Gameplay.Features.Attack.ProjectileSpeed rawComponent);
 			component = result ? rawComponent.Value : default;
 			return result;
 		}
@@ -1432,15 +1670,39 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return this;
 		}
 
+		public Entity AddExplosionDamageBonusSystem()
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionDamageBonusSystem());
+			return this;
+		}
+
 		public Entity AddExplosionTriggerSystem(UnityEngine.LayerMask explosionLayer, _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionService explosionService)
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Explosion.ExplosionTriggerSystem(explosionLayer, explosionService));
 			return this;
 		}
 
+		public Entity AddHealSystem()
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Heal.HealSystem());
+			return this;
+		}
+
 		public Entity AddInstantShootSystem(_Project.Develop.Runtime.Gameplay.EntitiesCore.EntitiesFactory entitiesFactory)
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Attack.InstantShootSystem(entitiesFactory));
+			return this;
+		}
+
+		public Entity AddNewWaveHealSystem(_Project.Develop.Runtime.Utilities.Reactive.IReadOnlyReactiveVariable<System.Int32> currentStageNumber)
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.Upgrades.NewWaveHealSystem(currentStageNumber));
+			return this;
+		}
+
+		public Entity AddPeriodicDamageSystem()
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.PeriodicDamage.PeriodicDamageSystem());
 			return this;
 		}
 
@@ -1501,6 +1763,12 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 		public Entity AddTeleportTakeDamageSystem(_Project.Develop.Runtime.Gameplay.EntitiesCore.CollidersRegistryService collidersRegistry)
 		{
 			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.TeleportTakeDamage.TeleportTakeDamageSystem(collidersRegistry));
+			return this;
+		}
+
+		public Entity AddWaveEndedFlagSystem(_Project.Develop.Runtime.Utilities.Reactive.IReadOnlyReactiveVariable<_Project.Develop.Runtime.Gameplay.Configs.Stages.StageResults> stageResult)
+		{
+			AddSystem(new _Project.Develop.Runtime.Gameplay.Features.LIfeCycle.WaveEndedFlagSystem(stageResult));
 			return this;
 		}
 	}

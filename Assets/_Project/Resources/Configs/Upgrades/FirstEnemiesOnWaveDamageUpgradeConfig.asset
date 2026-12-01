@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 052cb6fde3d103a41b2545ff28cc8e40, type: 3}
+  m_Name: FirstEnemiesOnWaveDamageUpgradeConfig
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Air support
+  <Description>k__BackingField: Damage some enemies on every new wave
+  <Icon>k__BackingField: {fileID: 21300000, guid: f9e970ddf22a44220b383719e64e9e13, type: 3}
+  <Price>k__BackingField:
+    <Amount>k__BackingField: 15
+    <Currency>k__BackingField: 1
+  <DamagePercent>k__BackingField: 30
+  <EnemiesCount>k__BackingField: 5

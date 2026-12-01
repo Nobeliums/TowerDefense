@@ -4,6 +4,7 @@ using _Project.Develop.Runtime.Meta.Features.Wallet;
 using _Project.Develop.Runtime.Utilities.ConfigManagement;
 using _Project.Develop.Runtime.Utilities.CoroutineManagement;
 using _Project.Develop.Runtime.Infrastructure.DI;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.GameStatistics;
 using _Project.Develop.Runtime.Meta.Features.LevelsProgression;
 using _Project.Develop.Runtime.UI.Core;
@@ -38,6 +39,7 @@ namespace _Project.Develop.Runtime.Infrastructure.EntryPoint
 			container.RegistryAsSingle(CreateSaveLoadService);
 			container.RegistryAsSingle(CreateGameStatisticsService).NonLazy();
 			container.RegistryAsSingle(CreateLevelsProgressionService).NonLazy();
+			container.RegistryAsSingle(CreateUpgradeService).NonLazy();
 			container.RegistryAsSingle(CreateViewFactory);
 			container.RegistryAsSingle(CreateProjectPresenterFactory);
 			container.RegistryAsSingle(CreateTimerServiceFactory);
@@ -62,6 +64,13 @@ namespace _Project.Develop.Runtime.Infrastructure.EntryPoint
 		private static LevelsProgressionService CreateLevelsProgressionService(DIContainer c)
 		{
 			return new LevelsProgressionService(c.Resolve<PlayerDataProvider>());
+		}
+
+		private static UpgradeService CreateUpgradeService(DIContainer c)
+		{
+			return new UpgradeService(
+				c.Resolve<ConfigService>(),
+				c.Resolve<PlayerDataProvider>());
 		}
 
 		private static WalletService CreateWalletService(DIContainer c)

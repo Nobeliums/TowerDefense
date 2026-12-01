@@ -1,7 +1,11 @@
 ﻿using _Project.Develop.Runtime.Gameplay.Configs;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Configs.Entities;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
+using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.TeamsFeutere;
 using _Project.Develop.Runtime.Gameplay.Features.Tower;
 using _Project.Develop.Runtime.Infrastructure.DI;
@@ -135,21 +139,83 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddApplyDamageSystem()
 				.AddDeathSystem();
 
+			AddHeal(entity);
+			AddNewWaveHealUpgrade(entity);
+			AddClickExplosion(entity);
+
 			return entity;
 		}
 
-		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, Entity owner)
+		private void AddClickExplosion(Entity entity)
 		{
-			GhostConfig config = _configService.GetConfig<GhostConfig>();
+			ExplosionConfig explosionConfig = _configService.GetConfig<PlayerConfig>().ExplosionConfig;
 
+			entity
+				.AddExplosionRadius(new ReactiveVariable<float>(explosionConfig.ExplosionRadius))
+				.AddBaseExplosionDamage(new ReactiveVariable<float>(explosionConfig.Damage))
+				.AddExplosionDamageBonusPercent(new ReactiveVariable<float>(GetClickExplosionDamageBonusPercent()))
+				.AddModifiedExplosionDamage()
+				.AddExplosionDamageBonusSystem();
+		}
+
+		private float GetClickExplosionDamageBonusPercent()
+		{
+			UpgradeService upgradeService = _container.Resolve<UpgradeService>();
+
+			if (upgradeService.TryGetUpgrade(UpgradeType.ClickExplosionDamageBonus, out UpgradeConfig upgradeConfig) == false)
+				return 0f;
+
+			if (upgradeConfig is not ClickExplosionDamageBonusUpgradeConfig bonusConfig)
+			{
+				Debug.LogError($"{UpgradeType.ClickExplosionDamageBonus} config has wrong type: {upgradeConfig.GetType().Name}");
+				return 0f;
+			}
+
+			return bonusConfig.BonusPercent;
+		}
+
+		private void AddHeal(Entity entity)
+		{
+			ICompositeCondition canHeal = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			entity
+				.AddHealRequest()
+				.AddHealEvent()
+				.AddCanHeal(canHeal)
+				.AddHealSystem();
+		}
+
+		private void AddNewWaveHealUpgrade(Entity entity)
+		{
+			UpgradeService upgradeService = _container.Resolve<UpgradeService>();
+
+			if (upgradeService.TryGetUpgrade(UpgradeType.NewWaveHeal, out UpgradeConfig upgradeConfig) == false)
+				return;
+
+			if (upgradeConfig is not NewWaveHealUpgradeConfig healConfig)
+			{
+				Debug.LogError($"{UpgradeType.NewWaveHeal} config has wrong type: {upgradeConfig.GetType().Name}");
+				return;
+			}
+
+			StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
+
+			entity
+				.AddNewWaveHeal(new ReactiveVariable<float>(healConfig.HealPercent))
+				.AddNewWaveHealSystem(stageProviderService.CurrentStageNumber);
+		}
+
+		public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, float speed, string prefabPath, Entity owner)
+		{
 			Entity entity = CreateEmpty();
 
 			MonoEntity monoEntity =
-				_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Projectiles/Projectile");
+				_monoEntitiesFactory.Create(entity, position, prefabPath);
 
 			entity
 				.AddMoveDirection(new ReactiveVariable<Vector3>(direction))
-				.AddMoveSpeed(new ReactiveVariable<float>(config.MovementConfig.MoveSpeed))
+				.AddMoveSpeed(new ReactiveVariable<float>(speed))
 				.AddRotateDirection(new ReactiveVariable<Vector3>(direction))
 				.AddIsMoving()
 				.AddRotateSpeed(new ReactiveVariable<float>(99999))
@@ -266,16 +332,196 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 				.AddSpawnProcessTimerSystem()
 				.AddSelfReleaseSystem(_entitiesContext)
 				.AddExplosionTriggerSystem(Layers.CharacterMask, _container.Resolve<ExplosionService>());
-			
-			
+
+
 			return entity;
 		}
 
-		public Entity CreateMineEntity(Vector3 position, MineConfig config)
+		public Entity CreateShooterEntity(Vector3 position, ShooterConfig config)
 		{
 			Entity entity = CreateEmpty();
 
-			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Mine");
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Enemies/Shooter");
+
+			entity
+				.AddMoveDirection()
+				.AddMoveSpeed(new ReactiveVariable<float>(config.MovementConfig.MoveSpeed))
+				.AddRotateDirection()
+				.AddIsMoving()
+				.AddRotateSpeed(new ReactiveVariable<float>(config.MovementConfig.RotationSpeed))
+				.AddMaxHealth(new ReactiveVariable<float>(config.HealthConfig.MaxHealth))
+				.AddCurrentHealth(new ReactiveVariable<float>(config.HealthConfig.StartHealth))
+				.AddIsDead(new ReactiveVariable<bool>(false))
+				.AddInDeathProcess(new ReactiveVariable<bool>(false))
+				.AddDeathProcessInitialTime(new ReactiveVariable<float>(config.HealthConfig.DeathProcessInitialTime))
+				.AddDeathProcessCurrentTime()
+				.AddSpawnInitialTime(new ReactiveVariable<float>(config.SpawnProcessInitialTime))
+				.AddSpawnCurrentTime()
+				.AddInSpawnProcess(new ReactiveVariable<bool>(false))
+				.AddTakeDamageRequest()
+				.AddTakeDamageEvent()
+				.AddCurrentTarget()
+				.AddAttackRange(new ReactiveVariable<float>(config.AttackRange))
+				.AddStartAttackRequest()
+				.AddStartAttackEvent()
+				.AddAttackProcessInitialTime(new ReactiveVariable<float>(config.AttackConfig.InitialAttackTime))
+				.AddAttackProcessCurrentTime()
+				.AddInAttackProcess(new ReactiveVariable<bool>(false))
+				.AddAttackDelayTime(new ReactiveVariable<float>(config.AttackConfig.AttackDelayTime))
+				.AddAttackDelayEndEvent()
+				.AddEndAttackEvent()
+				.AddAttackCanceledEvent()
+				.AddAttackCooldownInitialTime(new ReactiveVariable<float>(config.AttackConfig.AttackCooldownInitialTime))
+				.AddAttackCooldownCurrentTime()
+				.AddInAttackCooldown(new ReactiveVariable<bool>(false))
+				.AddInstantAttackDamage(new ReactiveVariable<float>(config.AttackConfig.Damage))
+				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed))
+				.AddProjectilePrefabPath(config.ProjectilePrefabPath);
+
+			ICompositeCondition canMove = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition canRotate = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition mustDie = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentHealth.Value <= 0f));
+
+			ICompositeCondition mustRelease = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value))
+				.AddCondition(new FuncCondition(() => entity.InDeathProcess.Value == false));
+
+			ICompositeCondition canApplyDamage = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false));
+
+			ICompositeCondition canStartAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InSpawnProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackCooldown.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			ICompositeCondition mustCancelAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsDead.Value));
+
+			entity
+				.AddCanMove(canMove)
+				.AddCanRotate(canRotate)
+				.AddMustDie(mustDie)
+				.AddMustSelfRelease(mustRelease)
+				.AddCanApplyDamage(canApplyDamage)
+				.AddCanStartAttack(canStartAttack)
+				.AddMustCancelAttack(mustCancelAttack);
+
+			entity
+				.AddRigidbodyMovementSystem()
+				.AddRigidbodyRotationSystem()
+				.AddApplyDamageSystem()
+				.AddDeathSystem()
+				.AddDeathProcessTimerSystem()
+				.AddSpawnProcessTimerSystem()
+				.AddStartAttackSystem()
+				.AddAttackProcessTimerSystem()
+				.AddAttackDelayEndTriggerSystem()
+				.AddEndAttackSystem()
+				.AddAttackCancelSystem()
+				.AddAttackCooldownTimerSystem()
+				.AddInstantShootSystem(this)
+				.AddSelfReleaseSystem(_entitiesContext);
+
+			return entity;
+		}
+
+		public Entity CreateTurretEntity(Vector3 position, TurretBuildingConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Turret");
+
+			entity
+				.AddRotateDirection()
+				.AddRotateSpeed(new ReactiveVariable<float>(config.RotationSpeed))
+				.AddCurrentTarget()
+				.AddStartAttackRequest()
+				.AddStartAttackEvent()
+				.AddAttackProcessInitialTime(new ReactiveVariable<float>(config.AttackProcessTime))
+				.AddAttackProcessCurrentTime()
+				.AddInAttackProcess(new ReactiveVariable<bool>(false))
+				.AddAttackDelayTime(new ReactiveVariable<float>(config.AttackDelayTime))
+				.AddAttackDelayEndEvent()
+				.AddEndAttackEvent()
+				.AddAttackCooldownInitialTime(new ReactiveVariable<float>(config.AttackCooldownTime))
+				.AddAttackCooldownCurrentTime()
+				.AddInAttackCooldown(new ReactiveVariable<bool>(false))
+				.AddInstantAttackDamage(new ReactiveVariable<float>(config.Damage))
+				.AddProjectileSpeed(new ReactiveVariable<float>(config.ProjectileSpeed))
+				.AddProjectilePrefabPath(config.ProjectilePrefabPath);
+
+			ICompositeCondition canRotate = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			ICompositeCondition canStartAttack = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.InAttackProcess.Value == false))
+				.AddCondition(new FuncCondition(() => entity.InAttackCooldown.Value == false))
+				.AddCondition(new FuncCondition(() => entity.CurrentTarget.Value != null));
+
+			entity
+				.AddCanRotate(canRotate)
+				.AddCanStartAttack(canStartAttack);
+
+			entity
+				.AddRigidbodyRotationSystem()
+				.AddStartAttackSystem()
+				.AddAttackProcessTimerSystem()
+				.AddAttackDelayEndTriggerSystem()
+				.AddEndAttackSystem()
+				.AddAttackCooldownTimerSystem()
+				.AddInstantShootSystem(this);
+
+			return entity;
+		}
+
+		public Entity CreatePuddleEntity(Vector3 position, PuddleBuildingConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Puddle");
+
+			entity
+				.AddPeriodicDamage(new ReactiveVariable<float>(config.PeriodicDamage))
+				.AddPeriodicDamageInitialTime(new ReactiveVariable<float>(config.PeriodicDamageInitialTime))
+				.AddPeriodicDamageCurrentTime()
+				.AddContactsDetectingMask(Layers.CharacterMask)
+				.AddContactColliderBuffer(new Buffer<Collider>(BufferSize))
+				.AddContactEntitiesBuffer(new Buffer<Entity>(BufferSize))
+				.AddIsWaveEnded(new ReactiveVariable<bool>(false));
+
+			ICompositeCondition mustRelease = new CompositeCondition()
+				.AddCondition(new FuncCondition(() => entity.IsWaveEnded.Value));
+
+			entity.AddMustSelfRelease(mustRelease);
+
+			StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
+
+			entity
+				.AddBodyContactsDetectingSystem()
+				.AddBodyContactsEntitiesFilterSystem(_collidersRegistryService)
+				.AddPeriodicDamageSystem()
+				.AddWaveEndedFlagSystem(stageProviderService.CurrentStageResult)
+				.AddSelfReleaseSystem(_entitiesContext);
+
+			return entity;
+		}
+
+		public Entity CreateMineEntity(Vector3 position, MineBuildingConfig config)
+		{
+			Entity entity = CreateEmpty();
+
+			_monoEntitiesFactory.Create(entity, position, "Prefabs/Entities/Buildings/Mine");
 
 			entity
 				.AddIsDead(new ReactiveVariable<bool>(false))

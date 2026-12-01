@@ -2,10 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using _Project.Develop.Runtime.Gameplay.Configs;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.Configs.Stages;
 using _Project.Develop.Runtime.Meta.Configs;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
 using _Project.Develop.Runtime.Utilities.ResourcesManagement;
 using UnityEngine;
 
@@ -18,14 +20,15 @@ namespace _Project.Develop.Runtime.Utilities.ConfigManagement
         private Dictionary<Type, string> _configsPaths = new()
         {
             {typeof(StartWalletConfig), "Configs/StartWalletConfig"},
-            {typeof(ShopConfig), "Configs/ShopConfig"},
             {typeof(StartWalletViewConfig), "Configs/StartWalletViewConfig"},
             {typeof(GhostConfig), "Configs/Ghost/GhostConfig"},
             {typeof(GhostTeleportConfig), "Configs/TeleportGhost/TeleportGhostConfig"},
             {typeof(ClearAllEnemiesStageConfig), "Configs/Stages/ClearAllEnemiesStageConfig"},
             {typeof(LevelListConfig), "Configs/Levels/LevelListConfig"},
             {typeof(PlayerConfig), "Configs/Player/PlayerConfig" },
-            {typeof(ExplosionEffectConfig), "Configs/Effects/ExplosionEffectConfig" }
+            {typeof(ExplosionEffectConfig), "Configs/Effects/ExplosionEffectConfig" },
+            {typeof(UpgradesContainerConfig), "Configs/Upgrades/UpgradesContainerConfig" },
+            {typeof(BuildingsContainerConfig), "Configs/Buildings/BuildingsContainerConfig" }
         };
         
         public ResourcesConfigLoader(ResourceLoadService resources)

@@ -2,7 +2,6 @@
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using _Project.Develop.Runtime.Utilities.Reactive;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 {
@@ -41,7 +40,6 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 			
 			if (currentTime >= _delay.Value)
 			{
-				Debug.Log("Delay ended");
 				_attackDelayEndEvent.Invoke();
 				_alreadyAttacked = true;
 			}
@@ -50,6 +48,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Attack
 		public void OnDispose()
 		{
 			_disposable.Dispose();
+			_startAttackDisposable.Dispose();
 		}
 	}
 }

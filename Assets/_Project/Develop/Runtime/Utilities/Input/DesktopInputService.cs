@@ -35,7 +35,7 @@ namespace _Project.Develop.Runtime.Utilities.Input
 			}
 		}
 
-		public bool IsAttackButtonPressed
+		public bool IsActiveAbilityButtonPressed
 		{
 			get
 			{

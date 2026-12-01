@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbedc50d82f85e64a97e91fc0df77aac, type: 3}
+  m_Name: TurretBuildingConfig
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Ballista
+  <Icon>k__BackingField: {fileID: 21300000, guid: 4e6ccb1ac34464a8599f70a1421544bf, type: 3}
+  <Price>k__BackingField:
+    <Amount>k__BackingField: 20
+    <Currency>k__BackingField: 0
+  <Damage>k__BackingField: 5
+  <ProjectileSpeed>k__BackingField: 55
+  <RotationSpeed>k__BackingField: 360
+  <AttackProcessTime>k__BackingField: 0.5
+  <AttackDelayTime>k__BackingField: 0.2
+  <AttackCooldownTime>k__BackingField: 1

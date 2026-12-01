@@ -18,13 +18,14 @@ namespace _Project.Develop.Runtime.UI.Core
 			{ViewIds.GameStatTextView, "Prefabs/UI/Common/TextBoxView"},
 			{ViewIds.SelectCharsGameButtonView, "Prefabs/UI/MainMenu/SelectLevelNumberView"},
 			{ViewIds.SelectGameCharsPopupView, "Prefabs/UI/MainMenu/SelectLevelNumberPopup"},
-			{ViewIds.ShopItemBuyButtonView, "Prefabs/UI/MainMenu/ShopItemBuy"},
+			{ViewIds.ShopItemView, "Prefabs/UI/MainMenu/ShopItemView"},
 			{ViewIds.ShopPopupView, "Prefabs/UI/MainMenu/ShopPopup"},
 			{ViewIds.GameplayView, "Prefabs/UI/Gameplay/GameplayView"},
 			{ViewIds.WinResultPopupView, "Prefabs/UI/Gameplay/WinResultPopup"},
 			{ViewIds.DefeatResultPopupView, "Prefabs/UI/Gameplay/DefeatResultPopup"},
 			{ViewIds.TowerHealthBar, "Prefabs/UI/Gameplay/Bars/TowerHealthBar"},
-			{ViewIds.EnemyHealthBar, "Prefabs/UI/Gameplay/Bars/EnemyHealthBar"}
+			{ViewIds.EnemyHealthBar, "Prefabs/UI/Gameplay/Bars/EnemyHealthBar"},
+			{ViewIds.BuildingItemView, "Prefabs/UI/Gameplay/BuildingItemView"}
 		};
 
 		public ViewFactory(ResourceLoadService resourceLoadService)

@@ -90,6 +90,28 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
 			return brain;
 		}
 
+		public StateMachineBrain CreateTurretBrain(Entity entity)
+		{
+			FindTargetState findTargetState = new FindTargetState(
+				new NearestDamageableTargetSelector(entity),
+				_entitiesLifeContext,
+				entity);
+
+			AIStateMachine attackStateMachine = CreateAutoAttackStateMachine(entity);
+
+			AIParallelState parallelState = new AIParallelState(findTargetState, attackStateMachine);
+
+			AIStateMachine rootStateMachine = new AIStateMachine();
+
+			rootStateMachine.AddState(parallelState);
+
+			StateMachineBrain brain = new StateMachineBrain(rootStateMachine);
+
+			_aiBrainsContext.SetFor(entity, brain);
+
+			return brain;
+		}
+
 		public StateMachineBrain CreateMoveToTowerBrain(Entity entity)
 		{
 			AIStateMachine moveStateMachine =  CreateMoveToTowerStateMachine(entity);
@@ -98,6 +120,59 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
 
 			entity.CurrentTarget.Value = _towerHolderService.Tower;
 			
+			_aiBrainsContext.SetFor(entity, brain);
+
+			return brain;
+		}
+
+		public StateMachineBrain CreateShooterBrain(Entity entity)
+		{
+			Entity tower = _towerHolderService.Tower;
+			Transform towerTransform = tower.TransformComponent;
+			Transform transform = entity.TransformComponent;
+			ReactiveVariable<float> attackRange = entity.AttackRange;
+
+			entity.CurrentTarget.Value = tower;
+
+			EmptyState emptyState = new EmptyState();
+			MoveToTowerState moveState = new MoveToTowerState(towerTransform, entity);
+			AIStateMachine attackStateMachine = CreateAutoAttackStateMachine(entity);
+
+			FuncCondition towerIsAlive = new FuncCondition(() => tower.IsDead.Value == false);
+			FuncCondition towerIsDead = new FuncCondition(() => tower.IsDead.Value);
+
+			FuncCondition towerInAttackRange = new FuncCondition(() =>
+				Vector3.Distance(transform.position, towerTransform.position) <= attackRange.Value);
+
+			FuncCondition towerOutOfAttackRange = new FuncCondition(() =>
+				Vector3.Distance(transform.position, towerTransform.position) > attackRange.Value);
+
+			ICompositeCondition fromEmptyToMove = new CompositeCondition()
+				.AddCondition(towerIsAlive)
+				.AddCondition(towerOutOfAttackRange);
+
+			ICompositeCondition fromMoveToAttack = new CompositeCondition()
+				.AddCondition(towerIsAlive)
+				.AddCondition(towerInAttackRange);
+
+			ICompositeCondition fromAttackToMove = new CompositeCondition()
+				.AddCondition(towerIsAlive)
+				.AddCondition(towerOutOfAttackRange);
+
+			AIStateMachine stateMachine = new AIStateMachine();
+
+			stateMachine.AddState(emptyState);
+			stateMachine.AddState(moveState);
+			stateMachine.AddState(attackStateMachine);
+
+			stateMachine.AddTransition(emptyState, moveState, fromEmptyToMove);
+			stateMachine.AddTransition(moveState, attackStateMachine, fromMoveToAttack);
+			stateMachine.AddTransition(attackStateMachine, moveState, fromAttackToMove);
+			stateMachine.AddTransition(moveState, emptyState, towerIsDead);
+			stateMachine.AddTransition(attackStateMachine, emptyState, towerIsDead);
+
+			StateMachineBrain brain = new StateMachineBrain(stateMachine);
+
 			_aiBrainsContext.SetFor(entity, brain);
 
 			return brain;

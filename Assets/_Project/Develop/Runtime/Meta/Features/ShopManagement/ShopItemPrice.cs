@@ -1,16 +1,13 @@
-﻿using _Project.Develop.Runtime.Meta.Features.Wallet;
+﻿using System;
+using _Project.Develop.Runtime.Meta.Features.Wallet;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.Meta.Features.ShopManagement
 {
-	public struct ShopItemPrice
+	[Serializable]
+	public class ShopItemPrice
 	{
-		public ShopItemPrice(int price, WalletCurrencyType currency)
-		{
-			Price = price;
-			Currency = currency;
-		}
-
-		public int Price { get; }
-		public WalletCurrencyType Currency { get; }
+		[field: SerializeField, Min(0)] public int Amount { get; private set; }
+		[field: SerializeField] public WalletCurrencyType Currency { get; private set; }
 	}
 }

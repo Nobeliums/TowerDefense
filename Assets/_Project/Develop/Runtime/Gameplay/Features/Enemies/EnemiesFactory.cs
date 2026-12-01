@@ -51,7 +51,12 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Enemies
 					entity = _entitiesFactory.CreateExplosionGhost(position, explosionGhostConfig);
 					_brainsFactory.CreateMoveToTowerBrain(entity);
 					break;
-				
+
+				case ShooterConfig shooterConfig:
+					entity = _entitiesFactory.CreateShooterEntity(position, shooterConfig);
+					_brainsFactory.CreateShooterBrain(entity);
+					break;
+
 				default:
 					throw new ArgumentException($"Not suppoort {config.GetType()}");
 			}

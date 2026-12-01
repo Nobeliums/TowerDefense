@@ -1,37 +1,44 @@
 ﻿using System;
+using _Project.Develop.Runtime.Meta.Configs.Upgrades;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Meta.Features.Wallet;
-using _Project.Develop.Runtime.Meta.Configs;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Meta.Features.ShopManagement
 {
 	public class ShopService
 	{
-		private WalletService _walletService;
-		private ShopConfig _config;
-		
-		public ShopService(WalletService walletService,  ShopConfig config)
+		private readonly WalletService _walletService;
+		private readonly UpgradeService _upgradeService;
+		private readonly UpgradesContainerConfig _upgradesConfig;
+
+		public ShopService(
+			WalletService walletService,
+			UpgradeService upgradeService,
+			UpgradesContainerConfig upgradesConfig)
 		{
 			_walletService = walletService;
-			_config = config;
+			_upgradeService = upgradeService;
+			_upgradesConfig = upgradesConfig;
 		}
 
-		public bool TryBuyShopItem(ShopItemType shopItemType, Action callback)
+		public bool IsPurchased(UpgradeType type) => _upgradeService.IsUnlocked(type);
+
+		public ShopItemPrice GetPriceFor(UpgradeType type) => _upgradesConfig.GetBy(type).Price;
+
+		public bool TryBuy(UpgradeType type)
 		{
-			ShopItemPrice itemPrice = _config.GetItemPrice(shopItemType);
+			if (IsPurchased(type))
+				throw new InvalidOperationException($"Upgrade {type} is already purchased");
 
-			if (_walletService.IsEnough(itemPrice.Price, itemPrice.Currency))
-			{
-				_walletService.Debit(itemPrice.Price, itemPrice.Currency);
+			ShopItemPrice price = GetPriceFor(type);
 
-				callback?.Invoke();
-				return true;
-			}
+			if (_walletService.IsEnough(price.Amount, price.Currency) == false)
+				return false;
 
-			return false;
+			_walletService.Debit(price.Amount, price.Currency);
+			_upgradeService.Unlock(type);
+
+			return true;
 		}
-		
-		public ShopItemPrice GetPriceFor(ShopItemType shopItemType)
-			=> _config.GetItemPrice(shopItemType);
 	}
 }

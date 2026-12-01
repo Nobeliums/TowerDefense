@@ -3,10 +3,15 @@ using _Project.Develop.Runtime.Gameplay.Configs.Effects;
 using _Project.Develop.Runtime.Gameplay.Configs.Levels;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
+using _Project.Develop.Runtime.Gameplay.Features.AbilityFeature;
+using _Project.Develop.Runtime.Gameplay.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.AI;
+using _Project.Develop.Runtime.Meta.Features.Upgrades;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.Explosion;
 using _Project.Develop.Runtime.Gameplay.Features.Mines;
+using _Project.Develop.Runtime.Gameplay.Features.Buildings;
+using _Project.Develop.Runtime.Gameplay.Configs.Buildings;
 using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Features.Tower;
 using _Project.Develop.Runtime.Gameplay.States;
@@ -51,31 +56,41 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 			container.RegistryAsSingle(CreateWaveStartRequestService);
 			container.RegistryAsSingle(CreateTowerHolderService).NonLazy();
 			container.RegistryAsSingle(CreateGameplayStatesFactory);
-			container.RegistryAsSingle(CreateGameResultHandler);
+			container.RegistryAsSingle(CreateGameResultBroadcaster);
 			container.RegistryAsSingle(CreateTowerFactory);
-			container.RegistryAsSingle(CreateMinesFactory);
+			container.RegistryAsSingle(CreateBuildingsFactory);
+			container.RegistryAsSingle(CreateBuildingService);
+			container.RegistryAsSingle(CreateActiveAbilitiesFactory);
+			container.RegistryAsSingle(CreateActiveAbilityService).NonLazy();
+			container.RegistryAsSingle(CreateFirstEnemiesOnWaveDamageUpgradeService).NonLazy();
 		}
+
+		private static FirstEnemiesOnWaveDamageUpgradeService CreateFirstEnemiesOnWaveDamageUpgradeService(DIContainer c)
+			=> new FirstEnemiesOnWaveDamageUpgradeService(
+				c.Resolve<UpgradeService>(),
+				c.Resolve<EntitiesLifeContext>(),
+				c.Resolve<StageProviderService>());
 
 		private static TowerFactory CreateTowerFactory(DIContainer c)
 			=> new TowerFactory(c);
 
-		private static MinesFactory CreateMinesFactory(DIContainer c)
-			=> new MinesFactory(c);
+		private static BuildingService CreateBuildingService(DIContainer c)
+			=> new BuildingService(
+				c.Resolve<BuildingsFactory>(),
+				c.Resolve<ConfigService>().GetConfig<BuildingsContainerConfig>(),
+				c.Resolve<WalletService>());
 
-		private static GameResultHandler CreateGameResultHandler(DIContainer c)
-		{
-			int levelNumber = c.Resolve<GameplayInputArgs>().LevelNumber;
-			LevelConfig levelConfig = c.Resolve<ConfigService>().GetConfig<LevelListConfig>().GetBy(levelNumber);
+		private static ActiveAbilitiesFactory CreateActiveAbilitiesFactory(DIContainer c)
+			=> new ActiveAbilitiesFactory(c);
 
-			return new GameResultHandler(
-				c.Resolve<GameStatisticsService>(),
-				c.Resolve<PlayerDataProvider>(),
-				c.Resolve<ICoroutinePerformer>(),
-				c.Resolve<WalletService>(),
-				c.Resolve<LevelsProgressionService>(),
-				levelNumber,
-				levelConfig.WinReward);
-		}
+		private static ActiveAbilityService CreateActiveAbilityService(DIContainer c)
+			=> new ActiveAbilityService(c.Resolve<ActiveAbilitiesFactory>());
+
+		private static BuildingsFactory CreateBuildingsFactory(DIContainer c)
+			=> new BuildingsFactory(c);
+
+		private static GameResultBroadcaster CreateGameResultBroadcaster(DIContainer c)
+			=> new GameResultBroadcaster();
 
 		private static EnemiesFactory CreateEnemiesFactory(DIContainer c)
 			=> new EnemiesFactory(c);

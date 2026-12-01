@@ -6,18 +6,16 @@ using _Project.Develop.Runtime.Gameplay.Features.StageFeature;
 using _Project.Develop.Runtime.Gameplay.Infrastructure;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Features.Gamecycle;
-using _Project.Develop.Runtime.Gameplay.Configs;
-using _Project.Develop.Runtime.Gameplay.Features.Explosion;
-using _Project.Develop.Runtime.Gameplay.Features.GameplayInputHandlers;
-using _Project.Develop.Runtime.Gameplay.Features.Mines;
-using _Project.Develop.Runtime.Meta.Features.Wallet;
-using _Project.Develop.Runtime.Meta.Features.LevelsProgression;
+using _Project.Develop.Runtime.Gameplay.Features.AbilityFeature;
 using _Project.Develop.Runtime.Utilities.Conditions;
-using _Project.Develop.Runtime.Utilities.ConfigManagement;
 using _Project.Develop.Runtime.Utilities.CoroutineManagement;
-using _Project.Develop.Runtime.Utilities.DataManagment.DataProvider;
 using _Project.Develop.Runtime.Utilities.Input;
-using _Project.Develop.Runtime.Utilities.SceneManagment;
+using _Project.Develop.Runtime.Gameplay.Configs.Levels;
+using _Project.Develop.Runtime.Meta.Features.GameStatistics;
+using _Project.Develop.Runtime.Meta.Features.LevelsProgression;
+using _Project.Develop.Runtime.Meta.Features.Wallet;
+using _Project.Develop.Runtime.Utilities.ConfigManagement;
+using _Project.Develop.Runtime.Utilities.DataManagment.DataProvider;
 
 namespace _Project.Develop.Runtime.Gameplay.States
 {
@@ -30,43 +28,47 @@ namespace _Project.Develop.Runtime.Gameplay.States
 			_container = container;
 		}
 
-		public PreparationState CreatePreparationState(IInputHandler inputHandler)
+		public PreparationState CreatePreparationState()
 		{
-			return new PreparationState(_container.Resolve<WaveStartRequestService>(), inputHandler);
+			return new PreparationState(
+				_container.Resolve<WaveStartRequestService>(),
+			_container.Resolve<IInputService>(),
+				_container.Resolve<ActiveAbilityService>());
 		}
 
-		public StageProcessState CreateStageProcessState(IInputHandler inputHandler)
+		public StageProcessState CreateStageProcessState()
 		{
-			return new StageProcessState(_container.Resolve<StageProviderService>(), inputHandler);
+			return new StageProcessState(
+				_container.Resolve<StageProviderService>(),
+				_container.Resolve<ActiveAbilityService>(),
+				_container.Resolve<IInputService>());
 		}
 
 		public WinState CreateWinState()
 		{
+			int levelNumber = _container.Resolve<GameplayInputArgs>().LevelNumber;
+			LevelConfig levelConfig = _container.Resolve<ConfigService>().GetConfig<LevelListConfig>().GetBy(levelNumber);
+
 			return new WinState(
 				_container.Resolve<IInputService>(),
-				_container.Resolve<SceneSwitcherService>(),
-				_container.Resolve<ICoroutinePerformer>());
+				_container.Resolve<GameStatisticsService>(),
+				_container.Resolve<WalletService>(),
+				_container.Resolve<LevelsProgressionService>(),
+				_container.Resolve<PlayerDataProvider>(),
+				_container.Resolve<ICoroutinePerformer>(),
+				_container.Resolve<TowerHolderService>(),
+				_container.Resolve<GameResultBroadcaster>(),
+				levelNumber,
+				levelConfig.WinReward,
+				levelConfig.PerfectWinDiamondReward);
 		}
 
 		public GameplayStateMachine CreateCoreLoopState()
 		{
 			GameplayStateMachine stateMachine = new GameplayStateMachine();
 
-			PlayerConfig playerConfig = _container.Resolve<ConfigService>().GetConfig<PlayerConfig>();
-
-			IInputHandler playerExplosionInputHandler = new PlayerExplosionInputHandler(
-				_container.Resolve<ExplosionService>(),
-				_container.Resolve<IInputService>(),
-				playerConfig.ExplosionConfig);
-
-			IInputHandler minePlacementInputHandler = new MinePlacementInputHandler(
-				_container.Resolve<MinesFactory>(),
-				_container.Resolve<WalletService>(),
-				_container.Resolve<IInputService>(),
-				playerConfig.MineConfig);
-
-			PreparationState preparationState = CreatePreparationState(minePlacementInputHandler);
-			StageProcessState stageProcessState = CreateStageProcessState(playerExplosionInputHandler);
+			PreparationState preparationState = CreatePreparationState();
+			StageProcessState stageProcessState = CreateStageProcessState();
 
 			stateMachine.AddState(preparationState);
 			stateMachine.AddState(stageProcessState);
@@ -90,8 +92,10 @@ namespace _Project.Develop.Runtime.Gameplay.States
 		{
 			return new DefeatState(
 				_container.Resolve<IInputService>(),
-				_container.Resolve<SceneSwitcherService>(),
-				_container.Resolve<ICoroutinePerformer>());
+				_container.Resolve<GameStatisticsService>(),
+				_container.Resolve<PlayerDataProvider>(),
+				_container.Resolve<ICoroutinePerformer>(),
+				_container.Resolve<GameResultBroadcaster>());
 		}
 
 		public GameplayStateMachine CreateGameplayStateMachine(GameplayInputArgs args)
@@ -103,11 +107,6 @@ namespace _Project.Develop.Runtime.Gameplay.States
 			GameplayStateMachine coreLoopState = CreateCoreLoopState();
 			WinState winState = CreateWinState();
 			DefeatState defeatState = CreateDefeatState();
-
-			GameResultHandler gameResultHandler = _container.Resolve<GameResultHandler>();
-
-			disposables.Add(winState.Entered.Subscribe(gameResultHandler.OnWin));
-			disposables.Add(defeatState.Entered.Subscribe(gameResultHandler.OnDefeat));
 
 			stateMachine.AddState(coreLoopState);
 			stateMachine.AddState(winState);

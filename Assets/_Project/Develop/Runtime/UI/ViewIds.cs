@@ -7,12 +7,13 @@
 		public const string GameStatTextView = nameof(GameStatTextView);
 		public const string SelectGameCharsPopupView = nameof(SelectGameCharsPopupView);
 		public const string SelectCharsGameButtonView = nameof(SelectCharsGameButtonView);
-		public const string ShopItemBuyButtonView = nameof(ShopItemBuyButtonView);
+		public const string ShopItemView = nameof(ShopItemView);
 		public const string ShopPopupView = nameof(ShopPopupView);
 		public const string GameplayView = nameof(GameplayView);
 		public const string WinResultPopupView = nameof(WinResultPopupView);
 		public const string DefeatResultPopupView = nameof(DefeatResultPopupView);
 		public const string TowerHealthBar = nameof(TowerHealthBar);
 		public const string EnemyHealthBar = nameof(EnemyHealthBar);
+		public const string BuildingItemView = nameof(BuildingItemView);
 	}
 }

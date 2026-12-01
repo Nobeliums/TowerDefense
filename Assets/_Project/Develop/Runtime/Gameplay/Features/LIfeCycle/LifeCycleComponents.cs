@@ -55,4 +55,9 @@ namespace _Project.Develop.Runtime.Gameplay.Features.LIfeCycle
 	{
 		public Transform Value;
 	}
+
+	public class IsWaveEnded : IEntityComponent
+	{
+		public ReactiveVariable<bool> Value;
+	}
 }

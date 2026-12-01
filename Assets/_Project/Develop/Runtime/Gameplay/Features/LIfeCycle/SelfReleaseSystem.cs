@@ -2,7 +2,6 @@
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using _Project.Develop.Runtime.Utilities.Reactive;
-using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.LIfeCycle
 {
@@ -29,10 +28,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.LIfeCycle
 		public void OnUpdate(float dt)
 		{
 			if (_releaseCondition.Evaluate())
-			{
 				_entitiesContext.Release(_entity);
-				Debug.Log("Released");
-			}
 		}
 	}
 }

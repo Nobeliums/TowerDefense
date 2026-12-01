@@ -10,7 +10,7 @@ namespace _Project.Develop.Runtime.Utilities.Input
 		
 		public float XAxisDelta { get; }
 		
-		public bool IsAttackButtonPressed { get; }
+		public bool IsActiveAbilityButtonPressed { get; }
 
 		public Vector3 CursorPosition { get; }
 	}

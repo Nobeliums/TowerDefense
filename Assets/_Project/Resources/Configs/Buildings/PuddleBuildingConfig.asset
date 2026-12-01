@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b379877cdb2a4621bc91883e337347af, type: 3}
+  m_Name: PuddleBuildingConfig
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Acid Puddle
+  <Icon>k__BackingField: {fileID: 21300000, guid: 4075a904aa6944e2299d468dfc718e8a, type: 3}
+  <Price>k__BackingField:
+    <Amount>k__BackingField: 5
+    <Currency>k__BackingField: 0
+  <PeriodicDamageInitialTime>k__BackingField: 1
+  <PeriodicDamage>k__BackingField: 10

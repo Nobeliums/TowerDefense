@@ -2,6 +2,7 @@
 {
 	public enum WalletCurrencyType
 	{
-		Gold
+		Gold,
+		Diamond
 	}
 }

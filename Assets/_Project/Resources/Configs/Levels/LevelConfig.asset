@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stages:
   - {fileID: 11400000, guid: a2daa9e90e19f084dbe92fad05b04c6f, type: 2}
-  - {fileID: 11400000, guid: a2daa9e90e19f084dbe92fad05b04c6f, type: 2}
-  - {fileID: 11400000, guid: a2daa9e90e19f084dbe92fad05b04c6f, type: 2}
-  <TowerMaxHealth>k__BackingField: 100
-  <WinReward>k__BackingField: 30
-  <PerfectWinDiamondReward>k__BackingField: 15
+  - {fileID: 11400000, guid: 220e0c549307ffc4a92c509b07ee14b0, type: 2}
+  - {fileID: 11400000, guid: 215c60284355d184099ea8b026292c94, type: 2}
+  <TowerMaxHealth>k__BackingField: 150
+  <WinReward>k__BackingField: 500
+  <PerfectWinDiamondReward>k__BackingField: 30
